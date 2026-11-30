@@ -1529,6 +1529,72 @@ body {
   color: #785512;
   line-height: 1.4;
 }
+
+/* GONCE QRIS & Media Controls v3 */
+.qris-viewer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 100%;
+  overflow: hidden;
+  padding: 6px 0;
+}
+.qris-viewer h2 {
+  margin: 0 0 10px;
+  font-size: 19px;
+}
+.qris-viewer img,
+#adminQrisPreview img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(100%, 300px);
+  max-height: 58vh;
+  object-fit: contain;
+  margin: 8px auto 12px;
+  border-radius: 14px;
+  border: 1px solid #d9e4f2;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.10);
+}
+.qris-empty {
+  width: 100%;
+  max-width: 320px;
+  padding: 24px 16px;
+  margin: 8px auto 12px;
+  border-radius: 14px;
+  border: 1px dashed #cbd5e1;
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 13px;
+}
+.gonce-media-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.gonce-poster-item {
+  position: relative;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 6px;
+  background: #f8fafc;
+}
+.gonce-poster-item img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  object-fit: contain;
+  display: block;
+}
+.gonce-poster-item button {
+  width: 100%;
+  margin-top: 6px;
+  padding: 6px 8px;
+  font-size: 12px;
+}
 </style>
 
 <style id="gonce-admin-pro-suite">
@@ -1951,11 +2017,12 @@ body {
 <div id="cartFloat" class="cartbar hidden"><span><b id="floatCount">0</b> barang · <b id="floatTotal">Rp0</b></span><button onclick="openCart()">Lihat Keranjang</button></div>
 <div id="modal" class="modal hidden" onclick="if(event.target===this)closeModal()"><div class="dialog"><button class="close" onclick="closeModal()">✕</button><div id="modalContent"></div></div></div>
 <script>
-// KONFIGURASI SUPABASE: isi satu kali sebelum upload ke GitHub Pages.\n// Panel Admin tanpa Supabase Authentication. Jangan gunakan service_role key.
+// KONFIGURASI SUPABASE: isi satu kali sebelum upload ke GitHub Pages.
+// Panel Admin tanpa Supabase Authentication. Jangan gunakan service_role key.
 // Ambil Project URL dan anon/publishable key dari Supabase > Settings > API.
 // JANGAN gunakan service_role key di aplikasi frontend.
-const SUPABASE_URL="https://jaepuvhpdsodevpwinxa.supabase.co";
-const SUPABASE_ANON_KEY="sb_publishable_x0ll4X7iV7yfi3lniTUWQw_sD8L1J13";
+const SUPABASE_URL="https://kdzohnnitdajvmuoxsbr.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_28-lTLozR-vfgGTzG6PULw_1dqa0dxn";
 const BANNER_KEY="bariklana_banners_v2";
 let db=null,stores=[],products=[],orders=[],cart=[],categories=[],selectedCategory="",selectedStoreId="",homeMode="all",foodFlow=false,activeAdminTab="dashboard",adminProductStoreFilter="all";
 let banners=[];
@@ -2137,13 +2204,60 @@ async function loadData(){
  return {ok:true};
 }
 function showQris(){
- if(gonceQrisImage){showModal(`<div class="qris-viewer"><h2>QRIS Pembayaran GONCE</h2><img src="${esc(gonceQrisImage)}" alt="QRIS Pembayaran GONCE"><p class="muted">Pindai kode QR di atas menggunakan aplikasi pembayaran Anda.</p></div>`);}
+ if(gonceQrisImage){showModal(`<div class="qris-viewer"><h2>QRIS Pembayaran GONCE</h2><img src="${esc(gonceQrisImage)}" alt="QRIS Pembayaran GONCE"><p class="muted" style="margin:0;font-size:13px">Pindai kode QR di atas menggunakan aplikasi pembayaran Anda.</p></div>`);}
  else{showModal(`<div class="qris-viewer"><h2>QRIS Pembayaran GONCE</h2><div class="qris-empty">QRIS belum tersedia. Silakan hubungi Admin GONCE.</div></div>`);}
 }
 function previewQrisImage(){
  const file=document.getElementById("qrisImageFile")?.files?.[0];if(!file)return;
  if(!String(file.type||"").startsWith("image/"))return alert("Pilih file gambar QRIS.");
- const reader=new FileReader();reader.onload=()=>{const el=document.getElementById("adminQrisPreview");if(el)el.innerHTML=`<img src="${reader.result}" alt="Pratinjau QRIS" style="display:block;max-width:100%;max-height:420px;width:auto;height:auto;aspect-ratio:9/16;object-fit:contain;margin:auto;border-radius:14px">`;};reader.readAsDataURL(file);
+ const reader=new FileReader();reader.onload=()=>{const el=document.getElementById("adminQrisPreview");if(el)el.innerHTML=`<img src="${reader.result}" alt="Pratinjau QRIS">`;};reader.readAsDataURL(file);
+}
+async function deleteQrisImage(){
+ if(!db)return alert("Supabase belum terhubung.");
+ if(!confirm("Hapus gambar QRIS pembayaran?"))return;
+ try{
+  const result=await db.from("app_settings").upsert({key:"qris_image",value:"",updated_at:new Date().toISOString()},{onConflict:"key"});
+  if(result.error)throw result.error;
+  gonceQrisImage="";
+  alert("Gambar QRIS berhasil dihapus.");
+  await renderAdminPage();
+ }catch(e){alert("Gagal menghapus QRIS: "+(e.message||e));}
+}
+async function deleteBrandLogo(){
+ if(!db)return alert("Supabase belum terhubung.");
+ if(!confirm("Hapus Logo Utama GONCE?"))return;
+ try{
+  const result=await db.from("app_settings").upsert({key:"brand_logo",value:"",updated_at:new Date().toISOString()},{onConflict:"key"});
+  if(result.error)throw result.error;
+  gonceBrandLogo="";
+  renderBrandLogo();
+  alert("Logo GONCE berhasil dihapus.");
+  await renderAdminPage();
+ }catch(e){alert("Gagal menghapus logo: "+(e.message||e));}
+}
+async function clearStoreMedia(storeId,fieldName,posterIndex=null){
+ if(!db||!storeId)return;
+ const st=stores.find(x=>x.id===storeId);
+ if(!st)return;
+ if(!confirm("Hapus gambar ini?"))return;
+ try{
+  const payload={};
+  if(fieldName==="image_url")payload.image_url="";
+  if(fieldName==="food_banner_url")payload.food_banner_url="";
+  if(fieldName==="food_poster_urls"){
+   const list=Array.isArray(st.food_poster_urls)?[...st.food_poster_urls]:[];
+   if(posterIndex!==null&&posterIndex>=0&&posterIndex<list.length)list.splice(posterIndex,1);
+   else list.length=0;
+   payload.food_poster_urls=list;
+  }
+  const result=await db.from("stores").update(payload).eq("id",storeId);
+  if(result.error)throw result.error;
+  await loadData();
+  storeForm(storeId);
+  await renderAdminPage();
+  render();
+  alert("Gambar berhasil dihapus.");
+ }catch(e){alert("Gagal menghapus gambar: "+(e.message||e));}
 }
 async function saveQrisImage(){
  if(!db)return alert("Supabase belum terhubung. QRIS harus disimpan ke database agar tampil di semua perangkat.");
@@ -2969,7 +3083,7 @@ async function renderAdminPage(){
    <div id="adminBrandLogoPreview" class="brandmark" style="width:86px;height:86px;border-radius:18px;flex:0 0 86px">${gonceBrandLogo?`<img src="${esc(gonceBrandLogo)}" alt="Logo GONCE" style="width:100%;height:100%;object-fit:contain;border-radius:inherit;background:#fff">`:'<span style="font-size:28px;color:white">G</span>'}</div>
    <div class="gonce-admin-field" style="flex:1;min-width:200px;margin-bottom:0"><label>Logo GONCE (JPG, PNG, WEBP)</label><input id="brandLogoFile" type="file" accept="image/*,.jpg,.jpeg,.png,.webp" onchange="previewBrandLogo()"></div>
   </div>
-  <div class="gonce-admin-actions"><button onclick="saveBrandLogo()">Simpan Logo GONCE</button></div>
+  <div class="gonce-admin-actions gonce-media-actions"><button onclick="saveBrandLogo()">Simpan Logo GONCE</button>${gonceBrandLogo?`<button type="button" class="danger" onclick="deleteBrandLogo()">Hapus Logo</button>`:""}</div>
   <div class="notice" style="margin-top:12px">Logo utama disimpan terpisah di pengaturan Supabase dengan kunci brand_logo.</div>
  </section>
 
@@ -2980,7 +3094,7 @@ async function renderAdminPage(){
    <div id="adminQrisPreview">${gonceQrisImage?`<img src="${esc(gonceQrisImage)}" alt="Pratinjau QRIS">`:'<div class="qris-empty">Belum ada gambar QRIS. Silakan unggah gambar QRIS resmi.</div>'}</div>
    <div class="gonce-admin-field" style="margin-top:10px"><label>Upload gambar QRIS (JPG, PNG, WEBP)</label><input id="qrisImageFile" type="file" accept="image/*,.jpg,.jpeg,.png,.webp" onchange="previewQrisImage()"></div>
   </div>
-  <div class="gonce-admin-actions"><button type="button" class="admin-icon-save-btn" onclick="saveQrisImage()">Simpan Gambar QRIS</button></div>
+  <div class="gonce-admin-actions gonce-media-actions"><button type="button" class="admin-icon-save-btn" onclick="saveQrisImage()">Simpan Gambar QRIS</button>${gonceQrisImage?`<button type="button" class="danger" onclick="deleteQrisImage()">Hapus Gambar QRIS</button>`:""}</div>
   <div class="notice" style="margin-top:12px">QRIS disimpan di Supabase dengan pengaturan qris_image. Pastikan QRIS yang diunggah benar milik merchant GONCE sebelum disimpan.</div>
  </section>
 
@@ -3096,14 +3210,15 @@ async function orderAdmin(){return renderAdminPage()}
 function storeForm(id){
  const st=stores.find(x=>x.id===id)||{};
  showModal(`<h2>${st.id?"Edit Toko":"Tambah Toko Baru"}</h2>
- <div class="field"><label>Nama toko</label><input id="sName" value="${esc(st.name||"")}" placeholder="Nama toko"></div>\n <div class="field"><label>Jenis Mitra</label><select id="sStoreType"><option value="mitra" ${st.store_type!=="food"?"selected":""}>Mitra Toko (Katalog Utama)</option><option value="food" ${st.store_type==="food"?"selected":""}>Mitra Food</option></select><small class="muted">Toko Food akan tampil hanya di halaman khusus Food.</small></div>
+ <div class="field"><label>Nama toko</label><input id="sName" value="${esc(st.name||"")}" placeholder="Nama toko"></div>
+ <div class="field"><label>Jenis Mitra</label><select id="sStoreType"><option value="mitra" ${st.store_type!=="food"?"selected":""}>Mitra Toko (Katalog Utama)</option><option value="food" ${st.store_type==="food"?"selected":""}>Mitra Food</option></select><small class="muted">Toko Food akan tampil hanya di halaman khusus Food.</small></div>
  <div class="field"><label>Nomor WhatsApp</label><input id="sWa" value="${esc(st.whatsapp||"")}" placeholder="08xxxxxxxxxx"></div>
  <div class="field"><label>Alamat toko</label><textarea id="sAddress" placeholder="Alamat lengkap">${esc(st.address||"")}</textarea></div>
  <div class="field"><label>Lokasi toko pada peta</label><div class="geo-search"><input id="storeLocationSearch" type="search" autocomplete="off" placeholder="Cari alamat toko…" oninput="searchMapLocation('storeLocationSearch','storeLocationResults',this.value)"><div id="storeLocationResults" class="geo-results"></div></div><div id="storeMap" class="map-picker"></div><small class="geo-attribution">Pencarian lokasi © OpenStreetMap contributors</small><small class="map-help">Ketuk peta untuk menandai lokasi toko. Admin juga bisa memasukkan koordinat manual.</small><label>Latitude</label><input id="sLat" type="number" step="any" value="${st.latitude??""}" placeholder="-7.25"><label>Longitude</label><input id="sLon" type="number" step="any" value="${st.longitude??""}" placeholder="112.75"><button type="button" class="secondary" onclick="useStoreGPS()">📍 Gunakan GPS Lokasi Toko</button></div>
  <div class="field"><label>Logo toko — pilih gambar dari galeri HP (JPG, PNG, WEBP)</label><input id="sImage" type="file" accept="image/*,.jpg,.jpeg,.png,.webp"></div>
- <div class="field">${st.image_url?`<img src="${esc(st.image_url)}" alt="Logo toko saat ini" style="width:92px;height:92px;object-fit:contain;border:1px solid #e5ecf5;border-radius:14px;padding:6px;background:#fff">`:""}<small class="muted">${st.image_url?"Logo saat ini. Pilih gambar baru jika ingin menggantinya.":"Belum ada logo toko. Pilih gambar dari galeri HP."}</small></div>
- <div class="field" id="foodBannerAdminField" style="${st.store_type==="food"?"":"display:none"}"><label>Banner Mitra Food (rasio 2:1)</label><input id="sFoodBanner" type="file" accept="image/*,.jpg,.jpeg,.png,.webp"><small class="muted">Unggah banner khusus toko ini dari galeri HP. Disarankan gambar horizontal 2:1.</small>${st.food_banner_url?`<img src="${esc(st.food_banner_url)}" alt="Banner Food saat ini" style="display:block;width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:12px;margin-top:8px">`:`<small class="muted">Belum ada banner khusus. Banner default akan digunakan sampai Anda mengunggah gambar.</small>`}</div>
- <div class="field" id="foodPosterAdminField" style="${st.store_type==="food"?"":"display:none"}"><label>Poster / Daftar Menu Mitra Food (bisa pilih beberapa gambar)</label><input id="sFoodPosters" type="file" accept="image/*,.jpg,.jpeg,.png,.webp" multiple><small class="muted">Unggah maksimal 10 poster menu sebagai gambar utuh. File disimpan di Supabase Storage; jika memilih gambar baru, galeri poster toko ini akan diganti dengan gambar yang dipilih.</small>${Array.isArray(st.food_poster_urls)&&st.food_poster_urls.length?`<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px">${st.food_poster_urls.map(u=>`<img src="${esc(u)}" alt="Poster menu" style="width:100%;border-radius:9px;object-fit:contain;background:#f5f5f5">`).join("")}</div>`:`<small class="muted">Belum ada poster yang diunggah.</small>`}</div>
+ <div class="field">${st.image_url?`<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><img src="${esc(st.image_url)}" alt="Logo toko saat ini" style="width:92px;height:92px;object-fit:contain;border:1px solid #e5ecf5;border-radius:14px;padding:6px;background:#fff">${st.id?`<button type="button" class="danger" onclick="clearStoreMedia('${st.id}','image_url')">Hapus Logo</button>`:""}</div>`:""}<small class="muted">${st.image_url?"Logo saat ini. Pilih gambar baru jika ingin menggantinya.":"Belum ada logo toko. Pilih gambar dari galeri HP."}</small></div>
+ <div class="field" id="foodBannerAdminField" style="${st.store_type==="food"?"":"display:none"}"><label>Banner Mitra Food (rasio 2:1)</label><input id="sFoodBanner" type="file" accept="image/*,.jpg,.jpeg,.png,.webp"><small class="muted">Unggah banner khusus toko ini dari galeri HP. Disarankan gambar horizontal 2:1.</small>${st.food_banner_url?`<div style="margin-top:8px"><img src="${esc(st.food_banner_url)}" alt="Banner Food saat ini" style="display:block;width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:12px">${st.id?`<div class="gonce-media-actions"><button type="button" class="danger" onclick="clearStoreMedia('${st.id}','food_banner_url')">Hapus Banner</button></div>`:""}</div>`:`<small class="muted">Belum ada banner khusus. Banner default akan digunakan sampai Anda mengunggah gambar.</small>`}</div>
+ <div class="field" id="foodPosterAdminField" style="${st.store_type==="food"?"":"display:none"}"><label>Poster / Daftar Menu Mitra Food (bisa pilih beberapa gambar)</label><input id="sFoodPosters" type="file" accept="image/*,.jpg,.jpeg,.png,.webp" multiple><small class="muted">Unggah maksimal 10 poster menu sebagai gambar utuh. File disimpan di Supabase Storage; jika memilih gambar baru, galeri poster toko ini akan diganti dengan gambar yang dipilih.</small>${Array.isArray(st.food_poster_urls)&&st.food_poster_urls.length?`<div style="margin-top:8px"><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">${st.food_poster_urls.map((u,idx)=>`<div class="gonce-poster-item"><img src="${esc(u)}" alt="Poster menu">${st.id?`<button type="button" class="danger" onclick="clearStoreMedia('${st.id}','food_poster_urls',${idx})">Hapus Poster</button>`:""}</div>`).join("")}</div>${st.id?`<div class="gonce-media-actions"><button type="button" class="danger" onclick="clearStoreMedia('${st.id}','food_poster_urls')">Hapus Semua Poster</button></div>`:""}</div>`:`<small class="muted">Belum ada poster yang diunggah.</small>`}</div>
  <div class="field"><label>Deskripsi</label><input id="sDesc" value="${esc(st.description||"")}" placeholder="Deskripsi toko"></div>
  <button onclick="saveStore('${id||""}')">Simpan Toko</button>`);
  setTimeout(()=>{const type=document.getElementById("sStoreType"),field=document.getElementById("foodBannerAdminField"),posterField=document.getElementById("foodPosterAdminField");if(type){const sync=()=>{if(field)field.style.display=type.value==="food"?"block":"none";if(posterField)posterField.style.display=type.value==="food"?"block":"none";};type.addEventListener("change",sync);sync();}initStoreMap(st.latitude??null,st.longitude??null);},350);
