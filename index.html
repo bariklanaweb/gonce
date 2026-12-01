@@ -2425,8 +2425,8 @@ main.wrap {
 // Panel Admin tanpa Supabase Authentication. Jangan gunakan service_role key.
 // Ambil Project URL dan anon/publishable key dari Supabase > Settings > API.
 // JANGAN gunakan service_role key di aplikasi frontend.
-const SUPABASE_URL="https://jaepuvhpdsodevpwinxa.supabase.co";
-const SUPABASE_ANON_KEY="sb_publishable_x0ll4X7iV7yfi3lniTUWQw_sD8L1J13";
+const SUPABASE_URL="https://kdzohnnitdajvmuoxsbr.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_28-lTLozR-vfgGTzG6PULw_1dqa0dxn";
 const BANNER_KEY="bariklana_banners_v2";
 let db=null,stores=[],products=[],orders=[],cart=[],categories=[],selectedCategory="",selectedStoreId="",homeMode="all",foodFlow=false,activeAdminTab="dashboard",adminProductStoreFilter="all";
 let banners=[];
@@ -2559,7 +2559,7 @@ function demoData(){categories=[{id:"c1",name:"Sembako",is_recommended:true},{id
 async function loadData(){
  if(!db) return {ok:false,error:{message:"Supabase belum dikonfigurasi. Isi Project URL dan anon/publishable key di konfigurasi index.html."}};
  const [s,p,c,b,si,rf,cf,bl,qr]=await Promise.all([
-  db.from("stores").select("*").eq("is_active",true).order("created_at",{ascending:false}),
+  db.from("stores").select("*").order("created_at",{ascending:false}),
   db.from("products").select("*").eq("is_active",true).order("created_at",{ascending:false}),
   db.from("categories").select("*").eq("is_active",true).order("name",{ascending:true}),
   db.from("banners").select("slot,image_url").order("slot",{ascending:true}),
@@ -2572,7 +2572,7 @@ async function loadData(){
  if(s.error) return {ok:false,error:new Error("Tabel stores: "+s.error.message)};
  if(p.error) return {ok:false,error:new Error("Tabel products: "+p.error.message)};
  if(c.error) return {ok:false,error:new Error("Tabel categories: "+c.error.message)};
- stores=s.data||[];
+ stores=(s.data||[]).filter(row=>row && row.is_active!==false);
  if(si.error)console.warn("Gagal membaca pengaturan ikon:",si.error.message);
  if(rf.error)console.warn("Gagal membaca tarif Ride:",rf.error.message);
  if(cf.error)console.warn("Gagal membaca tarif Car:",cf.error.message);
@@ -2750,10 +2750,10 @@ function renderFoodHubPage(){
    </button>`;
   }).join("")||`<div class="food-hub-empty-card" style="grid-column:1/-1">
     <b>${q?"Mitra Food tidak ditemukan":"Belum ada Mitra Food tampil"}</b>
-    <p>${q?"Coba kata kunci lain atau bersihkan pencarian untuk melihat semua Mitra Food.":"Pastikan toko sudah aktif di Panel Admin lalu muat ulang data. Jika baru dibuka, data akan tersinkron otomatis dari database."}</p>
+    <p>${q?"Coba kata kunci lain atau bersihkan pencarian untuk melihat semua Mitra Food.":(window.__gonceFoodLoadError?esc(window.__gonceFoodLoadError):"Pastikan toko sudah aktif di Panel Admin lalu muat ulang data. Jika baru dibuka, data akan tersinkron otomatis dari database.")}</p>
     <div class="food-hub-empty-actions">
       ${q?`<button type="button" class="food-hub-empty-btn secondary" onclick="const el=document.getElementById('foodHubSearchInput');if(el)el.value='';renderFoodHubPage();">Reset Pencarian</button>`:""}
-      <button type="button" class="food-hub-empty-btn secondary" onclick="if(typeof loadData==='function'){loadData().then(()=>renderFoodHubPage());}">Muat Ulang Data</button>
+      <button type="button" class="food-hub-empty-btn secondary" onclick="showFood()">Muat Ulang Data</button>
       <button type="button" class="food-hub-empty-btn" onclick="showAdmin()">Buka Panel Admin</button>
     </div>
    </div>`;
@@ -2862,7 +2862,26 @@ function showFood(){
  render();
  window.scrollTo({top:0,behavior:"smooth"});
  if(typeof db!=="undefined" && db && typeof loadData==="function"){
-  loadData().then(()=>{ if(homeMode==="food") renderFoodHubPage(); });
+  window.__gonceFoodLoadError="";
+  loadData().then(result=>{
+   if(homeMode!=="food")return;
+   if(!result || !result.ok){
+    const message=result?.error?.message||"Data toko belum dapat dibaca dari Supabase.";
+    window.__gonceFoodLoadError=message;
+    renderFoodHubPage();
+    const grid=document.getElementById("foodStoreGrid");
+    if(grid && !stores.length) grid.innerHTML=`<div class="food-hub-empty-card" style="grid-column:1/-1"><b>Data Mitra Food belum berhasil dimuat</b><p>${esc(message)}</p><p>Periksa koneksi Supabase, izin SELECT tabel stores, dan konfigurasi project pada aplikasi.</p><button type="button" class="food-hub-empty-btn" onclick="showFood()">Coba Muat Ulang</button></div>`;
+    return;
+   }
+   window.__gonceFoodLoadError="";
+   renderFoodHubPage();
+  }).catch(error=>{
+   if(homeMode!=="food")return;
+   window.__gonceFoodLoadError=error?.message||String(error);
+   renderFoodHubPage();
+   const grid=document.getElementById("foodStoreGrid");
+   if(grid && !stores.length) grid.innerHTML=`<div class="food-hub-empty-card" style="grid-column:1/-1"><b>Gagal memuat Mitra Food</b><p>${esc(window.__gonceFoodLoadError)}</p><button type="button" class="food-hub-empty-btn" onclick="showFood()">Coba Muat Ulang</button></div>`;
+  });
  }
 }
 function backToFood(){foodFlow=true;homeMode="food";selectedStoreId="";selectedCategory="";posterOrderStoreId=null;render();window.scrollTo({top:0,behavior:"smooth"});}

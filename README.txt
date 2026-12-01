@@ -37,3 +37,12 @@ Kunci Otomatis Rasio Banner 2:1 di Android (v6):
 Perbaikan v7 (Akses Mitra Food & Tombol Hapus Toko di Admin):
 - Menambahkan tombol "Hapus Toko" langsung pada kolom Aksi di tabel Kelola Toko pada Panel Admin, lengkap dengan konfirmasi dan pembaruan daftar otomatis.
 - Memastikan toko yang dibuat tampil di halaman Mitra Food (memprioritaskan store_type='food', dan menampilkan toko aktif lainnya jika belum ada store_type='food') serta dapat dibuka langsung ke halaman menu/poster toko.
+
+Perbaikan v8 (Sinkronisasi & Tampilan Daftar Toko Mitra Food):
+- Memastikan grid #foodStoreGrid selalu tampil jelas di bawah kotak pencarian halaman Mitra Food beserta logo, nama, alamat, dan tombol akses menu toko.
+- Menambahkan sinkronisasi otomatis loadData() saat halaman Mitra Food dibuka jika daftar toko masih kosong, serta tombol "Muat Ulang Data" di kartu kosong.
+
+Perbaikan v9 (Sinkronisasi Langsung Simpan Toko & Halaman Mitra Food):
+- Memastikan toko yang baru disimpan atau diedit di Panel Admin langsung diperbarui pada state lokal (r.data) sekaligus disinkronkan dengan Supabase.
+- Memperbarui fungsi showFood() agar setiap kali halaman Gonfood dibuka, daftar Mitra Food langsung dirender dan disegarkan dari database Supabase secara otomatis.
+\n\nPERBAIKAN v10 - MITRA FOOD\n- Sinkronisasi toko kini membaca semua baris lalu menyaring status aktif di aplikasi agar data lama tidak terlewat.\n- Izin SELECT/INSERT/UPDATE/DELETE untuk tabel stores ditegaskan pada SQL.\n- Jika pembacaan Supabase gagal, halaman Mitra Food kini menampilkan pesan kesalahan dan tombol muat ulang.\n

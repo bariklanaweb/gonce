@@ -154,6 +154,9 @@ alter table public.banners enable row level security;
 alter table public.orders enable row level security;
 alter table public.order_items enable row level security;
 
+-- Pastikan role aplikasi dapat membaca toko dari halaman publik.
+grant select on table public.stores to anon, authenticated;
+
 drop policy if exists "stores_all_access" on public.stores;
 create policy "stores_all_access" on public.stores
   for all to anon, authenticated
