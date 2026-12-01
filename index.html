@@ -2464,8 +2464,8 @@ main.wrap {
 // Panel Admin tanpa Supabase Authentication. Jangan gunakan service_role key.
 // Ambil Project URL dan anon/publishable key dari Supabase > Settings > API.
 // JANGAN gunakan service_role key di aplikasi frontend.
-const SUPABASE_URL="https://orxubffsiqynefrkifej.supabase.co";
-const SUPABASE_ANON_KEY="sb_publishable_DUdAHozUVXZNb6KLmi7QBA_2wP6I01Q";
+const SUPABASE_URL="https://kdzohnnitdajvmuoxsbr.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_28-lTLozR-vfgGTzG6PULw_1dqa0dxn";
 const BANNER_KEY="bariklana_banners_v2";
 let db=null,stores=[],products=[],orders=[],cart=[],categories=[],selectedCategory="",selectedStoreId="",homeMode="all",foodFlow=false,activeAdminTab="dashboard",adminProductStoreFilter="all";
 let banners=[];
@@ -5307,6 +5307,44 @@ async function openGonfoodFresh(){
   }
 }
 
+</script>
+
+
+<script id="gonce-v15-mitrafood-guaranteed">
+(function(){
+  const _origRenderFoodHub = window.renderFoodHubPage;
+  window.renderFoodHubPage = function(){
+    if(typeof _origRenderFoodHub === "function"){
+      _origRenderFoodHub.apply(this, arguments);
+    }
+    const grid = document.getElementById("foodStoreGrid");
+    const countEl = document.getElementById("foodHubCountText");
+    const list = Array.isArray(stores) ? stores.filter(st => st && st.is_active !== false) : [];
+    const q = String(document.getElementById("foodHubSearchInput")?.value || "").trim().toLocaleLowerCase("id");
+    const filtered = list.filter(st => !q || [st.name, st.address, st.description].join(" ").toLocaleLowerCase("id").includes(q));
+    if(countEl){
+      countEl.textContent = filtered.length
+        ? `Menampilkan ${filtered.length} toko Mitra Food tersedia`
+        : "Belum ada toko baru di Mitra Food";
+    }
+    if(grid && filtered.length && !grid.querySelector(".food-hub-store-card")){
+      grid.style.display = "grid";
+      grid.innerHTML = filtered.map(st => {
+        const posterCount = Array.isArray(st.food_poster_urls) ? st.food_poster_urls.length : 0;
+        const logoSrc = st.image_url || st.food_banner_url || "";
+        return `<button class="food-hub-store-card" type="button" onclick="openFoodStorePage('${esc(st.id)}')">
+          <span class="food-hub-store-logo">${logoSrc ? `<img src="${esc(logoSrc)}" alt="Logo ${esc(st.name || "Toko")}" onerror="this.parentElement.innerHTML='<span class=\'food-hub-logo-fallback\'>🍽️</span>'">` : `<span class="food-hub-logo-fallback">🍽️</span>`}</span>
+          <span class="food-hub-store-info">
+            <span class="food-hub-store-tag">Mitra Food</span>
+            <b>${esc(st.name || "Toko Baru")}</b>
+            <small>${esc(st.address || st.description || "Siap melayani pesanan via GONCE")}</small>
+          </span>
+          <span class="food-hub-store-cta">${posterCount ? `Lihat ${posterCount} Poster Menu →` : "Buka Daftar Menu →"}</span>
+        </button>`;
+      }).join("");
+    }
+  };
+})();
 </script>
 
 </body></html>
