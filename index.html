@@ -2406,8 +2406,8 @@ main.wrap {
 // Panel Admin tanpa Supabase Authentication. Jangan gunakan service_role key.
 // Ambil Project URL dan anon/publishable key dari Supabase > Settings > API.
 // JANGAN gunakan service_role key di aplikasi frontend.
-const SUPABASE_URL="https://jaepuvhpdsodevpwinxa.supabase.co";
-const SUPABASE_ANON_KEY="sb_publishable_x0ll4X7iV7yfi3lniTUWQw_sD8L1J13";
+const SUPABASE_URL="https://kdzohnnitdajvmuoxsbr.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_28-lTLozR-vfgGTzG6PULw_1dqa0dxn";
 const BANNER_KEY="bariklana_banners_v2";
 let db=null,stores=[],products=[],orders=[],cart=[],categories=[],selectedCategory="",selectedStoreId="",homeMode="all",foodFlow=false,activeAdminTab="dashboard",adminProductStoreFilter="all";
 let banners=[];
@@ -2698,13 +2698,13 @@ function setActiveUserPage(pageName){
 function renderFoodHubPage(){
  renderFoodBanner();
  const q=(document.getElementById("foodHubSearchInput")?.value||document.getElementById("search")?.value||"").trim().toLocaleLowerCase("id");
- const foodOnlyStores=stores.filter(st=>st.store_type==="food");
- const allFoodStores=foodOnlyStores.length?foodOnlyStores:stores.filter(st=>!st.store_type||st.store_type==="food");
+ const foodOnlyStores=stores.filter(st=>String(st.store_type||"").toLowerCase().trim()==="food");
+ const allFoodStores=foodOnlyStores.length?foodOnlyStores:stores.slice();
  const filteredFoodStores=allFoodStores.filter(st=>!q||[st.name,st.address,st.description].join(" ").toLocaleLowerCase("id").includes(q));
  const countEl=document.getElementById("foodHubCountText");
  if(countEl){
   if(filteredFoodStores.length){
-   const label=foodOnlyStores.length?"Mitra Food":"Mitra Kuliner / Toko";
+   const label=foodOnlyStores.length?"Mitra Food":"Mitra Toko / Kuliner";
    countEl.textContent=`Menampilkan ${filteredFoodStores.length} dari ${allFoodStores.length} ${label} tersedia`;
   }else{
    countEl.textContent="Belum ada Mitra Food yang cocok";
@@ -2715,7 +2715,7 @@ function renderFoodHubPage(){
   foodStoreGrid.innerHTML=filteredFoodStores.map(st=>{
    const posterCount=Array.isArray(st.food_poster_urls)?st.food_poster_urls.length:0;
    const logoSrc=img(st.image_url||st.food_banner_url||"");
-   const badgeLabel=st.store_type==="food"?"Mitra Food":"Toko Terdaftar";
+   const badgeLabel=String(st.store_type||"").toLowerCase().trim()==="food"?"Mitra Food":"Mitra Toko";
    return `<button class="food-hub-store-card" type="button" aria-label="Buka menu ${esc(st.name)}" onclick="openFoodStorePage('${st.id}')">
     <span class="food-hub-store-logo">${logoSrc?`<img src="${esc(logoSrc)}" alt="Logo ${esc(st.name)}" loading="lazy" onerror="this.parentElement.innerHTML='<span class=\'food-hub-logo-fallback\'>🍽️</span>'">`:`<span class="food-hub-logo-fallback">🍽️</span>`}</span>
     <span class="food-hub-store-info">
@@ -2727,7 +2727,7 @@ function renderFoodHubPage(){
    </button>`;
   }).join("")||`<div class="food-hub-empty-card">
     <b>${q?"Mitra Food tidak ditemukan":"Belum ada Mitra Food terdaftar"}</b>
-    <p>${q?"Coba kata kunci lain atau bersihkan pencarian untuk melihat semua Mitra Food.":"Tambahkan toko dengan tipe Mitra Food di Panel Admin agar daftar warung/kedai dan logonya tampil di halaman ini."}</p>
+    <p>${q?"Coba kata kunci lain atau bersihkan pencarian untuk melihat semua Mitra Food.":"Tambahkan toko di Panel Admin agar daftar toko dan logonya tampil di halaman ini."}</p>
     <div class="food-hub-empty-actions">
       ${q?`<button type="button" class="food-hub-empty-btn secondary" onclick="const el=document.getElementById('foodHubSearchInput');if(el)el.value='';renderFoodHubPage();">Reset Pencarian</button>`:""}
       <button type="button" class="food-hub-empty-btn" onclick="showAdmin()">Buka Panel Admin</button>
@@ -2736,7 +2736,7 @@ function renderFoodHubPage(){
  }
 }
 function renderFoodStoreDetailPage(){
- const activeStore=stores.find(x=>x.id===selectedStoreId && x.store_type==="food");
+ const activeStore=stores.find(x=>x.id===selectedStoreId);
  if(!activeStore){
   showFood();
   return;
@@ -2824,7 +2824,7 @@ function productCard(p){return `<article class="product"><div class="product-pho
 function showAllProducts(){foodFlow=false;homeMode="all";selectedStoreId="";selectedCategory="";posterOrderStoreId=null;render();window.scrollTo({top:0,behavior:"smooth"});}
 function showFood(){foodFlow=true;homeMode="food";selectedStoreId="";selectedCategory="";posterOrderStoreId=null;render();window.scrollTo({top:0,behavior:"smooth"});}
 function backToFood(){foodFlow=true;homeMode="food";selectedStoreId="";selectedCategory="";posterOrderStoreId=null;render();window.scrollTo({top:0,behavior:"smooth"});}
-function openFoodStorePage(id){const st=stores.find(x=>x.id===id);if(!st)return;if(st.store_type!=="food"){openStore(id);return;}foodFlow=true;homeMode="food-store";selectedStoreId=id;selectedCategory="";render();window.scrollTo({top:0,behavior:"smooth"});}
+function openFoodStorePage(id){const st=stores.find(x=>x.id===id);if(!st)return;foodFlow=true;homeMode="food-store";selectedStoreId=id;selectedCategory="";render();window.scrollTo({top:0,behavior:"smooth"});}
 function showMitra(){foodFlow=false;homeMode="mitra";selectedStoreId="";selectedCategory="";render();document.getElementById("mitraSection")?.scrollIntoView({behavior:"smooth",block:"start"});}
 function openStore(id){const st=stores.find(x=>x.id===id);if(st?.store_type==="food"){openFoodStorePage(id);return;}foodFlow=false;selectedStoreId=id;selectedCategory="";homeMode="all";render();document.getElementById("productHeading")?.scrollIntoView({behavior:"smooth",block:"start"});}
 function openRide(){
@@ -3654,7 +3654,7 @@ async function renderAdminPage(){
 
  <section class="section" data-admin-group="katalog">
   <div class="adminhead"><div><h2>Kelola Toko</h2><span class="muted">${stores.length} mitra toko terdaftar</span></div><button onclick="storeForm()">+ Tambah Toko</button></div>
-  <div class="tablewrap"><table><thead><tr><th>Nama toko</th><th>WhatsApp</th><th>Alamat</th><th>Aksi</th></tr></thead><tbody>${stores.map(s=>`<tr><td><div style="display:flex;align-items:center;gap:9px">${s.image_url?`<img src="${esc(s.image_url)}" alt="Logo ${esc(s.name)}" style="width:38px;height:38px;object-fit:contain;border-radius:8px">`:''}<b>${esc(s.name)}</b></div></td><td>${esc(s.whatsapp)}</td><td>${esc(s.address)}</td><td><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="secondary" onclick="storeForm('${s.id}')">Edit Toko</button><button class="secondary" onclick="storeForm('${s.id}')">Kelola Banner &amp; Poster</button></div></td></tr>`).join("")||'<tr><td colspan="4">Belum ada toko.</td></tr>'}</tbody></table></div>
+  <div class="tablewrap"><table><thead><tr><th>Nama toko</th><th>WhatsApp</th><th>Alamat</th><th>Aksi</th></tr></thead><tbody>${stores.map(s=>`<tr><td><div style="display:flex;align-items:center;gap:9px">${s.image_url?`<img src="${esc(s.image_url)}" alt="Logo ${esc(s.name)}" style="width:38px;height:38px;object-fit:contain;border-radius:8px">`:''}<b>${esc(s.name)}</b></div></td><td>${esc(s.whatsapp)}</td><td>${esc(s.address)}</td><td><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="secondary" onclick="storeForm('${s.id}')">Edit Toko</button><button class="secondary" onclick="storeForm('${s.id}')">Kelola Banner &amp; Poster</button><button class="danger" type="button" onclick="deleteStore('${s.id}')">Hapus Toko</button></div></td></tr>`).join("")||'<tr><td colspan="4">Belum ada toko.</td></tr>'}</tbody></table></div>
  </section>
 
  
@@ -3793,11 +3793,22 @@ async function saveStore(id){
 }
 async function deleteStore(id){
  if(!id)return;
- if(products.some(p=>p.store_id===id))return alert("Toko masih memiliki produk. Pindahkan atau hapus produk terlebih dahulu.");
- if(!confirm("Nonaktifkan toko ini?"))return;
+ const st=stores.find(x=>x.id===id);
+ const label=st?.name?`"${st.name}"`:"toko ini";
+ if(!confirm(`Hapus/nonaktifkan ${label}? Toko akan disembunyikan dari katalog dan halaman Mitra Food.`))return;
+ if(!db){
+  stores=stores.filter(x=>x.id!==id);
+  await renderAdminPage();
+  render();
+  return;
+ }
  const r=await db.from("stores").update({is_active:false}).eq("id",id);
- if(r.error)return alert("Gagal menonaktifkan toko: "+r.error.message);
- await loadData();await renderAdminPage();render();
+ if(r.error)return alert("Gagal menghapus toko: "+r.error.message);
+ stores=stores.filter(x=>x.id!==id);
+ await loadData();
+ await renderAdminPage();
+ render();
+ alert("Toko berhasil dihapus/dinonaktifkan.");
 }
 async function productAdmin(){return renderAdminPage()}
 async function addCategory(){
