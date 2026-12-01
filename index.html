@@ -2067,6 +2067,141 @@ body {
 }
 </style>
 
+
+<style id="gonce-android-mobile-perfection">
+html, body {
+  max-width: 100% !important;
+  overflow-x: clip !important;
+  -webkit-text-size-adjust: 100% !important;
+  text-size-adjust: 100% !important;
+}
+main.wrap {
+  max-width: 1180px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  padding-left: 14px !important;
+  padding-right: 14px !important;
+}
+.standalone-page-view {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 12px 0 32px !important;
+}
+.food-market-view .food-banner {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  aspect-ratio: 2 / 1 !important;
+  height: auto !important;
+  max-height: 220px !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 0 14px !important;
+  border-radius: 20px !important;
+  overflow: hidden !important;
+  border: 1px solid #DCEAE0 !important;
+  background: linear-gradient(135deg, #E8F8EC 0%, #D5F2DC 100%) !important;
+  box-shadow: 0 6px 18px rgba(16, 24, 40, 0.06) !important;
+  position: relative !important;
+}
+.food-market-view .food-banner:before,
+.food-market-view .food-banner:after,
+.food-market-view .food-banner-scrim,
+.food-market-view .food-banner-copy {
+  display: none !important;
+  content: none !important;
+}
+.food-market-view .food-banner-bg {
+  display: block !important;
+  position: static !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  border-radius: inherit !important;
+}
+.food-hub-search-card {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  background: #FFFFFF !important;
+  border: 1px solid #E2E8E4 !important;
+  border-radius: 18px !important;
+  padding: 14px !important;
+  margin: 0 0 14px !important;
+  box-shadow: 0 4px 14px rgba(16, 24, 40, 0.04) !important;
+}
+.food-hub-store-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 11px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+@media (min-width: 720px) {
+  .food-hub-store-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+  .food-market-view .food-banner {
+    max-height: 280px !important;
+  }
+}
+.food-hub-store-card {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  background: #FFFFFF !important;
+  border: 1px solid #DCEAE0 !important;
+  border-radius: 16px !important;
+  padding: 9px !important;
+  gap: 7px !important;
+  box-shadow: 0 4px 12px rgba(16, 24, 40, 0.04) !important;
+  color: #111827 !important;
+  text-align: left !important;
+}
+.food-hub-store-logo {
+  display: block !important;
+  width: 100% !important;
+  aspect-ratio: 1 / 1 !important;
+  height: auto !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  background: #F2F9F4 !important;
+  border: 1px solid #E2EEE6 !important;
+}
+.food-hub-store-logo img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  padding: 0 !important;
+}
+.food-hub-store-info b {
+  font-size: 13.5px !important;
+  font-weight: 800 !important;
+  color: #111827 !important;
+  line-height: 1.25 !important;
+}
+.food-hub-store-info small {
+  font-size: 11px !important;
+  color: #65676B !important;
+  line-height: 1.3 !important;
+}
+.food-hub-store-cta {
+  padding: 6px 8px !important;
+  border-radius: 9px !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+}
+</style>
+
 </head>
 <body>
 <header class="top"><div class="wrap topin"><div class="brand" onclick="goHome()"><span class="brandmark" id="gonceBrandMark" aria-label="Logo GONCE"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 10.5 16 5l11 5.5v13L16 29 5 23.5v-13Z" stroke="white" stroke-width="2" stroke-linejoin="round"/><path d="M5.5 11 16 16.5 26.5 11M16 16.5V28" stroke="white" stroke-width="2" stroke-linejoin="round"/><path d="m11 8 11 5.5" stroke="#B7E4C7" stroke-width="2.5" stroke-linecap="round"/></svg></span><span>Gonce<span style="color:#f4a62a">.</span></span></div><div class="search"><span>⌕</span><input id="search" placeholder="Cari produk atau toko..." oninput="render()"></div><div class="nav"><button class="secondary" onclick="openCart()">Keranjang <span id="cartCount">0</span></button><button type="button" class="qris-nav-btn" onclick="showQris()" aria-label="Lihat QRIS">▦ QRIS</button></div></div></header>
