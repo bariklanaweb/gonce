@@ -2398,6 +2398,80 @@ main.wrap {
 }
 </style>
 
+
+<style id="gonce-v19-clean-3col-large-logo">
+#foodStoreGrid,
+.food-hub-store-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+#foodStoreGrid .food-hub-store-card {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  text-align: center !important;
+  padding: 10px 8px 12px !important;
+  gap: 7px !important;
+  border-radius: 16px !important;
+  min-width: 0 !important;
+  background: #FFFFFF !important;
+  border: 1px solid #E2ECE5 !important;
+  box-shadow: 0 4px 14px rgba(16, 24, 40, 0.04) !important;
+}
+#foodStoreGrid .food-hub-store-logo {
+  width: 100% !important;
+  aspect-ratio: 1 / 1 !important;
+  height: auto !important;
+  min-width: 0 !important;
+  max-width: 108px !important;
+  border-radius: 14px !important;
+  overflow: hidden !important;
+  background: #F6F9F7 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+#foodStoreGrid .food-hub-store-logo img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+#foodStoreGrid .food-hub-store-info {
+  width: 100% !important;
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 4px !important;
+}
+#foodStoreGrid .food-hub-store-tag {
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  padding: 2px 8px !important;
+  border-radius: 999px !important;
+}
+#foodStoreGrid .food-hub-store-info b {
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  line-height: 1.25 !important;
+  color: #111827 !important;
+  width: 100% !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+#foodStoreGrid .food-hub-store-info small,
+#foodStoreGrid .food-hub-store-cta {
+  display: none !important;
+}
+</style>
+
 </head>
 <body>
 <header class="top"><div class="wrap topin"><div class="brand" onclick="goHome()"><span class="brandmark" id="gonceBrandMark" aria-label="Logo GONCE"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 10.5 16 5l11 5.5v13L16 29 5 23.5v-13Z" stroke="white" stroke-width="2" stroke-linejoin="round"/><path d="M5.5 11 16 16.5 26.5 11M16 16.5V28" stroke="white" stroke-width="2" stroke-linejoin="round"/><path d="m11 8 11 5.5" stroke="#B7E4C7" stroke-width="2.5" stroke-linecap="round"/></svg></span><span>Gonce<span style="color:#f4a62a">.</span></span></div><div class="search"><span>⌕</span><input id="search" placeholder="Cari produk atau toko..." oninput="render()"></div><div class="nav"><button class="secondary" onclick="openCart()">Keranjang <span id="cartCount">0</span></button><button type="button" class="qris-nav-btn" onclick="showQris()" aria-label="Lihat QRIS">▦ QRIS</button></div></div></header>
@@ -2561,8 +2635,8 @@ main.wrap {
 // Panel Admin tanpa Supabase Authentication. Jangan gunakan service_role key.
 // Ambil Project URL dan anon/publishable key dari Supabase > Settings > API.
 // JANGAN gunakan service_role key di aplikasi frontend.
-const SUPABASE_URL="https://orxubffsiqynefrkifej.supabase.co";
-const SUPABASE_ANON_KEY="sb_publishable_DUdAHozUVXZNb6KLmi7QBA_2wP6I01Q";
+const SUPABASE_URL="https://kdzohnnitdajvmuoxsbr.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_28-lTLozR-vfgGTzG6PULw_1dqa0dxn";
 const BANNER_KEY="bariklana_banners_v2";
 let db=null,stores=[],products=[],orders=[],cart=[],categories=[],selectedCategory="",selectedStoreId="",homeMode="all",foodFlow=false,activeAdminTab="dashboard",adminProductStoreFilter="all";
 let banners=[];
@@ -5735,6 +5809,36 @@ async function openGonfoodFresh(){
   document.addEventListener("DOMContentLoaded", syncGonfoodIconWithAdmin);
   setTimeout(syncGonfoodIconWithAdmin, 150);
   setTimeout(syncGonfoodIconWithAdmin, 900);
+})();
+</script>
+
+
+<script id="gonce-v19-clean-cards">
+(function(){
+  function cleanGonfoodCards(){
+    const grid = document.getElementById("foodStoreGrid");
+    if(!grid) return;
+    grid.querySelectorAll(".food-hub-store-card").forEach(card => {
+      const tagEl = card.querySelector(".food-hub-store-tag");
+      if(tagEl) tagEl.textContent = "Gonfood";
+      const smallEl = card.querySelector(".food-hub-store-info small");
+      if(smallEl) smallEl.remove();
+      const ctaEl = card.querySelector(".food-hub-store-cta");
+      if(ctaEl) ctaEl.remove();
+    });
+  }
+
+  const _origRenderAll = window.renderAllStoresInGonfood;
+  if(typeof _origRenderAll === "function"){
+    window.renderAllStoresInGonfood = function(){
+      const res = _origRenderAll.apply(this, arguments);
+      cleanGonfoodCards();
+      return res;
+    };
+  }
+
+  setInterval(cleanGonfoodCards, 400);
+  document.addEventListener("DOMContentLoaded", cleanGonfoodCards);
 })();
 </script>
 
