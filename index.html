@@ -2425,8 +2425,8 @@ main.wrap {
 // Panel Admin tanpa Supabase Authentication. Jangan gunakan service_role key.
 // Ambil Project URL dan anon/publishable key dari Supabase > Settings > API.
 // JANGAN gunakan service_role key di aplikasi frontend.
-const SUPABASE_URL="https://jaepuvhpdsodevpwinxa.supabase.co";
-const SUPABASE_ANON_KEY="sb_publishable_x0ll4X7iV7yfi3lniTUWQw_sD8L1J13";
+const SUPABASE_URL="https://kdzohnnitdajvmuoxsbr.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_28-lTLozR-vfgGTzG6PULw_1dqa0dxn";
 const BANNER_KEY="bariklana_banners_v2";
 let db=null,stores=[],products=[],orders=[],cart=[],categories=[],selectedCategory="",selectedStoreId="",homeMode="all",foodFlow=false,activeAdminTab="dashboard",adminProductStoreFilter="all";
 let banners=[];
@@ -2716,19 +2716,19 @@ function setActiveUserPage(pageName){
 
 function renderFoodHubPage(){
  renderFoodBanner();
- const q=(document.getElementById("foodHubSearchInput")?.value||document.getElementById("search")?.value||"").trim().toLocaleLowerCase("id");
- const listSource=Array.isArray(stores)?stores:[];
- const foodOnlyStores=listSource.filter(st=>String(st.store_type||"").toLowerCase().trim()==="food");
- const allFoodStores=foodOnlyStores.length?foodOnlyStores:listSource;
- const filteredFoodStores=allFoodStores.filter(st=>!q||[st.name,st.address,st.description].join(" ").toLocaleLowerCase("id").includes(q));
+ const searchEl=document.getElementById("foodHubSearchInput");
+ const q=(searchEl?.value||"").trim().toLocaleLowerCase("id");
+ const listSource=Array.isArray(stores)?stores.filter(st=>st && st.is_active!==false):[];
+ const isFoodStore=st=>{
+  const raw=String(st.store_type||"").toLowerCase().trim().replace(/[_-]+/g," ").replace(/\s+/g," ");
+  return ["food","mitra food","gonfood","gon food"].includes(raw);
+ };
+ const filteredFoodStores=listSource.filter(st=>isFoodStore(st)&&(!q||[st.name,st.address,st.description].join(" ").toLocaleLowerCase("id").includes(q)));
  const countEl=document.getElementById("foodHubCountText");
  if(countEl){
-  if(filteredFoodStores.length){
-   const label=foodOnlyStores.length?"Mitra Food":"Mitra Toko / Kuliner";
-   countEl.textContent=`Menampilkan ${filteredFoodStores.length} dari ${allFoodStores.length} ${label} tersedia`;
-  }else{
-   countEl.textContent=listSource.length?"Belum ada Mitra Food yang cocok":"Memuat atau belum ada Mitra Food terdaftar";
-  }
+  countEl.textContent=filteredFoodStores.length
+   ?`Menampilkan ${filteredFoodStores.length} Mitra Food tersedia`
+   :(listSource.length?"Belum ada toko berjenis Mitra Food":"Belum ada Mitra Food terdaftar");
  }
  const foodStoreGrid=document.getElementById("foodStoreGrid");
  if(foodStoreGrid){
@@ -2738,32 +2738,24 @@ function renderFoodHubPage(){
    const posterCount=Array.isArray(st.food_poster_urls)?st.food_poster_urls.length:0;
    const rawLogo=st.image_url||st.food_banner_url||"";
    const logoSrc=rawLogo?img(rawLogo):"";
-   const badgeLabel=String(st.store_type||"").toLowerCase().trim()==="food"?"Mitra Food":"Mitra Toko";
    return `<button class="food-hub-store-card" type="button" aria-label="Buka menu ${esc(st.name||"Toko")}" onclick="openFoodStorePage('${esc(st.id)}')">
-    <span class="food-hub-store-logo">${logoSrc?`<img src="${esc(logoSrc)}" alt="Logo ${esc(st.name||"Toko")}" loading="lazy" onerror="this.parentElement.innerHTML='<span class=\'food-hub-logo-fallback\'>🍽️</span>'">`:`<span class="food-hub-logo-fallback">🍽️</span>`}</span>
+    <span class="food-hub-store-logo">${logoSrc?`<img src="${esc(logoSrc)}" alt="Logo ${esc(st.name||"Toko")}" loading="lazy" onerror="this.parentElement.innerHTML='<span class=\\'food-hub-logo-fallback\\'>🍽️</span>'">`:`<span class="food-hub-logo-fallback">🍽️</span>`}</span>
     <span class="food-hub-store-info">
-     <span class="food-hub-store-tag">${esc(badgeLabel)}</span>
-     <b>${esc(st.name||"Mitra Kuliner")}</b>
+     <span class="food-hub-store-tag">Mitra Food</span>
+     <b>${esc(st.name||"Mitra Food")}</b>
      <small>${esc(st.address||st.description||"Siap melayani pesanan via GONCE")}</small>
     </span>
     <span class="food-hub-store-cta">${posterCount?`Lihat ${posterCount} Poster Menu →`:"Buka Daftar Menu →"}</span>
    </button>`;
   }).join("")||`<div class="food-hub-empty-card" style="grid-column:1/-1">
     <b>${q?"Mitra Food tidak ditemukan":"Belum ada Mitra Food tampil"}</b>
-    <p>${q?"Coba kata kunci lain atau bersihkan pencarian untuk melihat semua Mitra Food.":(window.__gonceFoodLoadError?esc(window.__gonceFoodLoadError):"Pastikan toko sudah aktif di Panel Admin lalu muat ulang data. Jika baru dibuka, data akan tersinkron otomatis dari database.")}</p>
+    <p>${q?"Coba kata kunci lain.":(window.__gonceFoodLoadError?esc(window.__gonceFoodLoadError):"Pastikan jenis toko pada Admin dipilih sebagai Mitra Food dan status toko aktif.")}</p>
     <div class="food-hub-empty-actions">
       ${q?`<button type="button" class="food-hub-empty-btn secondary" onclick="const el=document.getElementById('foodHubSearchInput');if(el)el.value='';renderFoodHubPage();">Reset Pencarian</button>`:""}
       <button type="button" class="food-hub-empty-btn secondary" onclick="showFood()">Muat Ulang Data</button>
       <button type="button" class="food-hub-empty-btn" onclick="showAdmin()">Buka Panel Admin</button>
     </div>
    </div>`;
- }
- if(!listSource.length && typeof db!=="undefined" && db && typeof loadData==="function" && !window.__gonceFoodSyncing){
-  window.__gonceFoodSyncing=true;
-  loadData().then(()=>{
-   window.__gonceFoodSyncing=false;
-   if(homeMode==="food") renderFoodHubPage();
-  }).catch(()=>{ window.__gonceFoodSyncing=false; });
  }
 }
 function renderFoodStoreDetailPage(){
@@ -2853,39 +2845,38 @@ function render(){
 }
 function productCard(p){return `<article class="product"><div class="product-photo"><img src="${esc(img(p.image_url))}" alt="${esc(p.name)}" onerror="this.style.display='none'"></div><div class="pbody">${p.is_featured?`<span class="pin-badge">⭐ Rekomendasi</span>`:""}<div class="pname">${esc(p.name)}</div><div class="price">${money(p.price)}</div><div class="stock">${Number(p.stock)>0?"Stok tersedia: "+p.stock:"Stok habis"}</div><div class="pactions"><button ${Number(p.stock)<=0?"disabled":""} onclick="addCart('${p.id}')">+ Tambah</button></div></div></article>`}
 function showAllProducts(){foodFlow=false;homeMode="all";selectedStoreId="";selectedCategory="";posterOrderStoreId=null;render();window.scrollTo({top:0,behavior:"smooth"});}
-function showFood(){
+async function showFood(){
  foodFlow=true;
  homeMode="food";
  selectedStoreId="";
  selectedCategory="";
  posterOrderStoreId=null;
+ window.__gonceFoodLoadError="";
+ const grid=document.getElementById("foodStoreGrid");
+ if(grid)grid.innerHTML='<div class="food-hub-empty-card" style="grid-column:1/-1"><b>Memuat Mitra Food…</b><p>Mengambil data toko terbaru.</p></div>';
  render();
  window.scrollTo({top:0,behavior:"smooth"});
- if(typeof db!=="undefined" && db && typeof loadData==="function"){
+ if(typeof db==="undefined" || !db){
+  window.__gonceFoodLoadError="Koneksi Supabase belum tersedia pada halaman ini.";
+  renderFoodHubPage();
+  return;
+ }
+ try{
+  const result=await loadData();
+  if(homeMode!=="food")return;
+  if(!result || !result.ok)throw (result?.error||new Error("Data toko belum dapat dibaca dari Supabase."));
   window.__gonceFoodLoadError="";
-  loadData().then(result=>{
-   if(homeMode!=="food")return;
-   if(!result || !result.ok){
-    const message=result?.error?.message||"Data toko belum dapat dibaca dari Supabase.";
-    window.__gonceFoodLoadError=message;
-    renderFoodHubPage();
-    const grid=document.getElementById("foodStoreGrid");
-    if(grid && !stores.length) grid.innerHTML=`<div class="food-hub-empty-card" style="grid-column:1/-1"><b>Data Mitra Food belum berhasil dimuat</b><p>${esc(message)}</p><p>Periksa koneksi Supabase, izin SELECT tabel stores, dan konfigurasi project pada aplikasi.</p><button type="button" class="food-hub-empty-btn" onclick="showFood()">Coba Muat Ulang</button></div>`;
-    return;
-   }
-   window.__gonceFoodLoadError="";
-   renderFoodHubPage();
-  }).catch(error=>{
-   if(homeMode!=="food")return;
-   window.__gonceFoodLoadError=error?.message||String(error);
-   renderFoodHubPage();
-   const grid=document.getElementById("foodStoreGrid");
-   if(grid && !stores.length) grid.innerHTML=`<div class="food-hub-empty-card" style="grid-column:1/-1"><b>Gagal memuat Mitra Food</b><p>${esc(window.__gonceFoodLoadError)}</p><button type="button" class="food-hub-empty-btn" onclick="showFood()">Coba Muat Ulang</button></div>`;
-  });
+  renderFoodHubPage();
+ }catch(error){
+  if(homeMode!=="food")return;
+  window.__gonceFoodLoadError=error?.message||String(error);
+  renderFoodHubPage();
+  const target=document.getElementById("foodStoreGrid");
+  if(target)target.innerHTML=`<div class="food-hub-empty-card" style="grid-column:1/-1"><b>Gagal memuat Mitra Food</b><p>${esc(window.__gonceFoodLoadError)}</p><button type="button" class="food-hub-empty-btn" onclick="showFood()">Coba Muat Ulang</button></div>`;
  }
 }
 function backToFood(){foodFlow=true;homeMode="food";selectedStoreId="";selectedCategory="";posterOrderStoreId=null;render();window.scrollTo({top:0,behavior:"smooth"});}
-function openFoodStorePage(id){const st=stores.find(x=>x.id===id);if(!st)return;foodFlow=true;homeMode="food-store";selectedStoreId=id;selectedCategory="";render();window.scrollTo({top:0,behavior:"smooth"});}
+function openFoodStorePage(id){const st=stores.find(x=>x.id===id);if(!st)return alert("Data toko tidak ditemukan. Muat ulang halaman Mitra Food.");foodFlow=true;homeMode="food-store";selectedStoreId=id;selectedCategory="";render();window.scrollTo({top:0,behavior:"smooth"});}
 function showMitra(){foodFlow=false;homeMode="mitra";selectedStoreId="";selectedCategory="";render();document.getElementById("mitraSection")?.scrollIntoView({behavior:"smooth",block:"start"});}
 function openStore(id){const st=stores.find(x=>x.id===id);if(st?.store_type==="food"){openFoodStorePage(id);return;}foodFlow=false;selectedStoreId=id;selectedCategory="";homeMode="all";render();document.getElementById("productHeading")?.scrollIntoView({behavior:"smooth",block:"start"});}
 function openRide(){
