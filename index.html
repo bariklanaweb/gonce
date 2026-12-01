@@ -2202,6 +2202,47 @@ main.wrap {
 }
 </style>
 
+
+<style id="gonce-banner-strict-2-to-1">
+.food-market-view .food-banner,
+#gonceFoodBannerCard {
+  display: block !important;
+  position: relative !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  aspect-ratio: 2 / 1 !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  padding: 0 !important;
+  margin: 0 0 14px !important;
+  border-radius: 20px !important;
+  overflow: hidden !important;
+  border: 1px solid #DCEAE0 !important;
+  background: linear-gradient(135deg, #E8F8EC 0%, #D5F2DC 100%) !important;
+  box-shadow: 0 6px 18px rgba(16, 24, 40, 0.06) !important;
+}
+.food-market-view .food-banner:before,
+.food-market-view .food-banner:after,
+.food-market-view .food-banner-scrim,
+.food-market-view .food-banner-copy {
+  display: none !important;
+  content: none !important;
+}
+.food-market-view .food-banner-bg,
+#gonceFoodBannerImg {
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  border-radius: 0 !important;
+}
+</style>
+
 </head>
 <body>
 <header class="top"><div class="wrap topin"><div class="brand" onclick="goHome()"><span class="brandmark" id="gonceBrandMark" aria-label="Logo GONCE"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 10.5 16 5l11 5.5v13L16 29 5 23.5v-13Z" stroke="white" stroke-width="2" stroke-linejoin="round"/><path d="M5.5 11 16 16.5 26.5 11M16 16.5V28" stroke="white" stroke-width="2" stroke-linejoin="round"/><path d="m11 8 11 5.5" stroke="#B7E4C7" stroke-width="2.5" stroke-linecap="round"/></svg></span><span>Gonce<span style="color:#f4a62a">.</span></span></div><div class="search"><span>⌕</span><input id="search" placeholder="Cari produk atau toko..." oninput="render()"></div><div class="nav"><button class="secondary" onclick="openCart()">Keranjang <span id="cartCount">0</span></button><button type="button" class="qris-nav-btn" onclick="showQris()" aria-label="Lihat QRIS">▦ QRIS</button></div></div></header>
@@ -5066,4 +5107,30 @@ async function resetAdminFoodBanner() {
 })();
 document.addEventListener("DOMContentLoaded", () => renderGonceFoodBanner(gonceFoodBannerConfig));
 </script>
+
+<script id="gonce-banner-strict-2-to-1-js">
+(function(){
+  function lockBanner2To1(){
+    var card = document.getElementById("gonceFoodBannerCard");
+    if(!card) return;
+    var w = card.getBoundingClientRect().width || card.clientWidth || 0;
+    if(w > 0){
+      var h = Math.round(w / 2);
+      card.style.setProperty("height", h + "px", "important");
+      card.style.setProperty("max-height", h + "px", "important");
+      card.style.setProperty("min-height", h + "px", "important");
+    }
+    var imgEl = document.getElementById("gonceFoodBannerImg");
+    if(imgEl && imgEl.getAttribute("src")){
+      imgEl.classList.remove("hidden");
+    }
+  }
+  window.lockBanner2To1 = lockBanner2To1;
+  document.addEventListener("DOMContentLoaded", lockBanner2To1);
+  window.addEventListener("load", lockBanner2To1);
+  window.addEventListener("resize", lockBanner2To1);
+  setInterval(lockBanner2To1, 400);
+})();
+</script>
+
 </body></html>
