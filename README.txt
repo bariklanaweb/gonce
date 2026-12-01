@@ -33,3 +33,7 @@ Perbaikan Tampilan Android Profesional (v5):
 Kunci Otomatis Rasio Banner 2:1 di Android (v6):
 - Menetapkan rasio banner Gonfood secara otomatis 2:1 (tinggi = 1/2 lebar kontainer) baik melalui CSS maupun sinkronisasi ukuran layar di Android Chrome.
 - Memastikan gambar banner mengisi bingkai penuh dengan object-fit: cover tanpa melar atau terpotong tinggi berlebihan.
+
+Perbaikan v7 (Akses Mitra Food & Tombol Hapus Toko di Admin):
+- Menambahkan tombol "Hapus Toko" langsung pada kolom Aksi di tabel Kelola Toko pada Panel Admin, lengkap dengan konfirmasi dan pembaruan daftar otomatis.
+- Memastikan toko yang dibuat tampil di halaman Mitra Food (memprioritaskan store_type='food', dan menampilkan toko aktif lainnya jika belum ada store_type='food') serta dapat dibuka langsung ke halaman menu/poster toko.
