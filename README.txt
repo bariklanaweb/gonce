@@ -54,3 +54,8 @@ PERBAIKAN v12 - MITRA FOOD
 - Halaman Mitra Food mengambil tabel stores secara langsung, tidak menunggu pemuatan seluruh katalog.
 - Jika Supabase tidak merespons, halaman menampilkan pesan kesalahan setelah 15 detik.
 - Data lama dengan label jenis Food yang umum dinormalisasi oleh SQL; toko katalog biasa tidak diubah.
+
+Perbaikan v13 (Perapian Mitra Food, Kelola Toko Admin, & Ikon Layanan/Gonfood):
+- Memperbaiki alur showFood() dan renderFoodHubPage() agar tidak tertahan pada status memuat dan selalu menampilkan toko beserta logonya.
+- Merapikan tampilan Kelola Toko di Panel Admin agar baris toko tampil penuh di layar HP tanpa terpotong ke samping.
+- Menjaga tampilan ikon layanan (termasuk ikon Gonfood) tetap utuh (object-fit: contain) serta tersimpan cadangan lokalnya di browser.

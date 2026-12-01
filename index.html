@@ -2262,6 +2262,45 @@ main.wrap {
 }
 </style>
 
+
+<style id="gonce-rebuild-v13-polish">
+.service-icon img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+@media (max-width: 760px) {
+  [data-admin-group="katalog"] .tablewrap {
+    overflow-x: visible !important;
+  }
+  [data-admin-group="katalog"] .tablewrap table,
+  [data-admin-group="katalog"] .tablewrap tbody,
+  [data-admin-group="katalog"] .tablewrap tr,
+  [data-admin-group="katalog"] .tablewrap td {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  [data-admin-group="katalog"] .tablewrap thead {
+    display: none !important;
+  }
+  [data-admin-group="katalog"] .tablewrap tr {
+    background: #FFFFFF !important;
+    border: 1px solid #DCEAE0 !important;
+    border-radius: 16px !important;
+    padding: 12px !important;
+    margin-bottom: 10px !important;
+    box-shadow: 0 4px 12px rgba(16, 24, 40, 0.04) !important;
+  }
+  [data-admin-group="katalog"] .tablewrap td {
+    border: none !important;
+    padding: 4px 0 !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <header class="top"><div class="wrap topin"><div class="brand" onclick="goHome()"><span class="brandmark" id="gonceBrandMark" aria-label="Logo GONCE"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 10.5 16 5l11 5.5v13L16 29 5 23.5v-13Z" stroke="white" stroke-width="2" stroke-linejoin="round"/><path d="M5.5 11 16 16.5 26.5 11M16 16.5V28" stroke="white" stroke-width="2" stroke-linejoin="round"/><path d="m11 8 11 5.5" stroke="#B7E4C7" stroke-width="2.5" stroke-linecap="round"/></svg></span><span>Gonce<span style="color:#f4a62a">.</span></span></div><div class="search"><span>⌕</span><input id="search" placeholder="Cari produk atau toko..." oninput="render()"></div><div class="nav"><button class="secondary" onclick="openCart()">Keranjang <span id="cartCount">0</span></button><button type="button" class="qris-nav-btn" onclick="showQris()" aria-label="Lihat QRIS">▦ QRIS</button></div></div></header>
@@ -2425,8 +2464,8 @@ main.wrap {
 // Panel Admin tanpa Supabase Authentication. Jangan gunakan service_role key.
 // Ambil Project URL dan anon/publishable key dari Supabase > Settings > API.
 // JANGAN gunakan service_role key di aplikasi frontend.
-const SUPABASE_URL="https://orxubffsiqynefrkifej.supabase.co";
-const SUPABASE_ANON_KEY="sb_publishable_DUdAHozUVXZNb6KLmi7QBA_2wP6I01Q";
+const SUPABASE_URL="https://kdzohnnitdajvmuoxsbr.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_28-lTLozR-vfgGTzG6PULw_1dqa0dxn";
 const BANNER_KEY="bariklana_banners_v2";
 let db=null,stores=[],products=[],orders=[],cart=[],categories=[],selectedCategory="",selectedStoreId="",homeMode="all",foodFlow=false,activeAdminTab="dashboard",adminProductStoreFilter="all";
 let banners=[];
@@ -2717,20 +2756,21 @@ function setActiveUserPage(pageName){
 function renderFoodHubPage(){
  renderFoodBanner();
  const searchEl=document.getElementById("foodHubSearchInput");
- const q=(searchEl?.value||"").trim().toLocaleLowerCase("id");
+ const q=(searchEl?.value||document.getElementById("search")?.value||"").trim().toLocaleLowerCase("id");
  const listSource=Array.isArray(stores)?stores.filter(st=>st && st.is_active!==false):[];
- const isFoodStore=st=>{
+ const foodOnly=listSource.filter(st=>{
   const raw=String(st.store_type||"").toLowerCase().trim().replace(/[_-]+/g," ").replace(/\s+/g," ");
   const foodType=["food","mitra food","gonfood","gon food","gonfood mitra","food mitra"].includes(raw);
-  const hasFoodMedia=!!(st.food_banner_url || (Array.isArray(st.food_poster_urls)&&st.food_poster_urls.length));
+  const hasFoodMedia=!!(st.food_banner_url || (Array.isArray(st.food_poster_urls)&&st.food_poster_urls.length>0));
   return foodType || hasFoodMedia;
- };
- const filteredFoodStores=listSource.filter(st=>isFoodStore(st)&&(!q||[st.name,st.address,st.description].join(" ").toLocaleLowerCase("id").includes(q)));
+ });
+ const activeList=foodOnly.length?foodOnly:listSource;
+ const filteredFoodStores=activeList.filter(st=>!q||[st.name,st.address,st.description].join(" ").toLocaleLowerCase("id").includes(q));
  const countEl=document.getElementById("foodHubCountText");
  if(countEl){
   countEl.textContent=filteredFoodStores.length
    ?`Menampilkan ${filteredFoodStores.length} Mitra Food tersedia`
-   :(listSource.length?"Belum ada toko berjenis Mitra Food":"Belum ada Mitra Food terdaftar");
+   :(listSource.length?"Belum ada Mitra Food yang cocok":"Belum ada Mitra Food terdaftar");
  }
  const foodStoreGrid=document.getElementById("foodStoreGrid");
  if(foodStoreGrid){
@@ -2740,10 +2780,11 @@ function renderFoodHubPage(){
    const posterCount=Array.isArray(st.food_poster_urls)?st.food_poster_urls.length:0;
    const rawLogo=st.image_url||st.food_banner_url||"";
    const logoSrc=rawLogo?img(rawLogo):"";
+   const isFood=foodOnly.some(x=>x.id===st.id);
    return `<button class="food-hub-store-card" type="button" aria-label="Buka menu ${esc(st.name||"Toko")}" onclick="openFoodStorePage('${esc(st.id)}')">
-    <span class="food-hub-store-logo">${logoSrc?`<img src="${esc(logoSrc)}" alt="Logo ${esc(st.name||"Toko")}" loading="lazy" onerror="this.parentElement.innerHTML='<span class=\\'food-hub-logo-fallback\\'>🍽️</span>'">`:`<span class="food-hub-logo-fallback">🍽️</span>`}</span>
+    <span class="food-hub-store-logo">${logoSrc?`<img src="${esc(logoSrc)}" alt="Logo ${esc(st.name||"Toko")}" loading="lazy" onerror="this.parentElement.innerHTML='<span class=\'food-hub-logo-fallback\'>🍽️</span>'">`:`<span class="food-hub-logo-fallback">🍽️</span>`}</span>
     <span class="food-hub-store-info">
-     <span class="food-hub-store-tag">Mitra Food</span>
+     <span class="food-hub-store-tag">${isFood?"Mitra Food":"Mitra Toko"}</span>
      <b>${esc(st.name||"Mitra Food")}</b>
      <small>${esc(st.address||st.description||"Siap melayani pesanan via GONCE")}</small>
     </span>
@@ -2751,7 +2792,7 @@ function renderFoodHubPage(){
    </button>`;
   }).join("")||`<div class="food-hub-empty-card" style="grid-column:1/-1">
     <b>${q?"Mitra Food tidak ditemukan":"Belum ada Mitra Food tampil"}</b>
-    <p>${q?"Coba kata kunci lain.":(window.__gonceFoodLoadError?esc(window.__gonceFoodLoadError):"Pastikan jenis toko pada Admin dipilih sebagai Mitra Food dan status toko aktif.")}</p>
+    <p>${q?"Coba kata kunci lain atau bersihkan pencarian.":esc(window.__gonceFoodLoadError||"Tambahkan toko di Panel Admin atau tekan Muat Ulang Data.")}</p>
     <div class="food-hub-empty-actions">
       ${q?`<button type="button" class="food-hub-empty-btn secondary" onclick="const el=document.getElementById('foodHubSearchInput');if(el)el.value='';renderFoodHubPage();">Reset Pencarian</button>`:""}
       <button type="button" class="food-hub-empty-btn secondary" onclick="showFood()">Muat Ulang Data</button>
@@ -2854,33 +2895,25 @@ async function showFood(){
  selectedCategory="";
  posterOrderStoreId=null;
  window.__gonceFoodLoadError="";
- const grid=document.getElementById("foodStoreGrid");
- if(grid)grid.innerHTML='<div class="food-hub-empty-card" style="grid-column:1/-1"><b>Memuat Mitra Food…</b><p>Mengambil data toko terbaru.</p></div>';
  render();
  window.scrollTo({top:0,behavior:"smooth"});
- if(typeof db==="undefined" || !db){
-  window.__gonceFoodLoadError="Koneksi Supabase belum tersedia pada halaman ini.";
-  renderFoodHubPage();
-  return;
+ if(typeof db==="undefined" || !db) return;
+ const grid=document.getElementById("foodStoreGrid");
+ if(!Array.isArray(stores) || !stores.length){
+  if(grid) grid.innerHTML='<div class="food-hub-empty-card" style="grid-column:1/-1"><b>Memuat Mitra Food…</b><p>Mengambil data toko terbaru dari server.</p></div>';
  }
- let timeoutId;
  try{
-  const queryPromise=db.from("stores").select("*").eq("is_active",true).order("created_at",{ascending:false});
-  const timeoutPromise=new Promise((_,reject)=>{timeoutId=setTimeout(()=>reject(new Error("Supabase belum merespons setelah 15 detik. Periksa koneksi internet, URL dan anon key Supabase.")),15000);});
-  const result=await Promise.race([queryPromise,timeoutPromise]);
-  clearTimeout(timeoutId);
-  if(homeMode!=="food")return;
-  if(result?.error)throw result.error;
-  stores=(result?.data||[]).filter(st=>st && st.is_active!==false);
-  window.__gonceFoodLoadError="";
-  renderFoodHubPage();
- }catch(error){
-  clearTimeout(timeoutId);
-  if(homeMode!=="food")return;
-  window.__gonceFoodLoadError=error?.message||String(error);
-  renderFoodHubPage();
-  const target=document.getElementById("foodStoreGrid");
-  if(target)target.innerHTML=`<div class="food-hub-empty-card" style="grid-column:1/-1"><b>Gagal memuat Mitra Food</b><p>${esc(window.__gonceFoodLoadError)}</p><button type="button" class="food-hub-empty-btn" onclick="showFood()">Coba Muat Ulang</button></div>`;
+  const { data, error } = await db
+   .from("stores")
+   .select("*")
+   .eq("is_active",true)
+   .order("created_at",{ascending:false});
+  if(error) throw error;
+  stores=(data||[]).filter(st=>st && st.is_active!==false);
+  if(homeMode==="food") renderFoodHubPage();
+ }catch(err){
+  window.__gonceFoodLoadError=err?.message||String(err);
+  if(homeMode==="food") renderFoodHubPage();
  }
 }
 function backToFood(){foodFlow=true;homeMode="food";selectedStoreId="";selectedCategory="";posterOrderStoreId=null;render();window.scrollTo({top:0,behavior:"smooth"});}
@@ -5206,6 +5239,29 @@ document.addEventListener("DOMContentLoaded", () => renderGonceFoodBanner(gonceF
   window.addEventListener("load", lockBanner2To1);
   window.addEventListener("resize", lockBanner2To1);
   setInterval(lockBanner2To1, 400);
+})();
+</script>
+
+
+<script id="gonce-service-icons-v13-persist">
+(function(){
+  const ICON_BACKUP_KEY = "gonce_service_icons_backup_v13";
+  try {
+    const savedBackup = JSON.parse(localStorage.getItem(ICON_BACKUP_KEY) || "null");
+    if(savedBackup && typeof savedBackup === "object" && typeof serviceIcons === "object"){
+      serviceIcons = { ...serviceIcons, ...savedBackup };
+      if(typeof renderServiceIcons === "function") renderServiceIcons();
+    }
+  } catch(e){}
+  const _origSaveIcons = window.saveServiceIcons;
+  if(typeof _origSaveIcons === "function"){
+    window.saveServiceIcons = async function(){
+      const res = await _origSaveIcons.apply(this, arguments);
+      try { localStorage.setItem(ICON_BACKUP_KEY, JSON.stringify(serviceIcons || {})); } catch(e){}
+      if(typeof renderServiceIcons === "function") renderServiceIcons();
+      return res;
+    };
+  }
 })();
 </script>
 
