@@ -1886,6 +1886,187 @@ body {
   display:block;
 }
 </style>
+
+<style id="gonce-standalone-food-pro">
+.standalone-page-view {
+  padding: 12px 0 28px;
+}
+.standalone-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.standalone-back-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: auto !important;
+  background: #FFFFFF !important;
+  color: #067A07 !important;
+  border: 1.5px solid #C6E7CE !important;
+  border-radius: 999px !important;
+  padding: 8px 15px !important;
+  font-size: 12.5px !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+  box-shadow: 0 3px 10px rgba(16, 24, 40, 0.05) !important;
+  cursor: pointer;
+}
+.standalone-back-btn:hover {
+  background: #F2FBF4 !important;
+  border-color: #8FD4A0 !important;
+}
+.standalone-page-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #E8F8EC;
+  color: #067A07;
+  border: 1px solid #C2E8CA;
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.standalone-home-link {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  width: auto !important;
+  background: #E8F8EC !important;
+  color: #067A07 !important;
+  border: 1px solid #C2E8CA !important;
+  border-radius: 999px !important;
+  padding: 8px 14px !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+  box-shadow: none !important;
+  cursor: pointer;
+}
+.food-hub-search-card {
+  background: #FFFFFF;
+  border: 1px solid #E5EAE7;
+  border-radius: 20px;
+  padding: 16px;
+  margin: 14px 0 16px;
+  box-shadow: 0 5px 18px rgba(16, 24, 40, 0.04);
+}
+.food-hub-search-card h2 {
+  font-size: 18px;
+  font-weight: 900;
+  color: #111827;
+  letter-spacing: -0.25px;
+}
+.food-hub-search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #F4F7F5;
+  border: 1.5px solid #DCE5DF;
+  border-radius: 999px;
+  padding: 0 14px;
+  margin-top: 10px;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+.food-hub-search-box:focus-within {
+  background: #FFFFFF;
+  border-color: #00880C;
+  box-shadow: 0 0 0 3px rgba(0, 136, 12, 0.12);
+}
+.food-hub-search-box span {
+  color: #00880C;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1;
+  user-select: none;
+}
+.food-hub-search-box input {
+  flex: 1;
+  min-width: 0;
+  border: 0 !important;
+  outline: 0 !important;
+  background: transparent !important;
+  padding: 11px 4px !important;
+  margin: 0 !important;
+  font-size: 13.5px !important;
+  color: #111827 !important;
+  box-shadow: none !important;
+}
+.food-hub-empty-card {
+  grid-column: 1 / -1;
+  background: #FFFFFF;
+  border: 1.5px dashed #CBE0D2;
+  border-radius: 20px;
+  padding: 26px 18px;
+  text-align: center;
+  box-shadow: 0 4px 14px rgba(16, 24, 40, 0.03);
+}
+.food-hub-empty-card b {
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+  color: #111827;
+  margin-bottom: 6px;
+}
+.food-hub-empty-card p {
+  margin: 0 0 14px;
+  font-size: 12.5px;
+  color: #65676B;
+  line-height: 1.45;
+}
+.food-hub-empty-actions {
+  display: inline-flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.food-hub-empty-btn {
+  border-radius: 999px !important;
+  padding: 9px 15px !important;
+  font-size: 12.5px !important;
+  font-weight: 800 !important;
+}
+</style>
+
+
+<style id="gonce-food-hub-logo-polish">
+.food-hub-store-logo img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  padding: 0 !important;
+  display: block;
+}
+.food-hub-logo-fallback {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-size: 36px;
+  background: linear-gradient(145deg, #E8F8EC, #D7F0DD);
+  color: #007A0A;
+}
+.food-hub-store-tag {
+  display: inline-flex;
+  align-self: flex-start;
+  background: #EBF8EE;
+  color: #007A0A;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 10px;
+  font-weight: 800;
+  margin-bottom: 2px;
+}
+</style>
+
 </head>
 <body>
 <header class="top"><div class="wrap topin"><div class="brand" onclick="goHome()"><span class="brandmark" id="gonceBrandMark" aria-label="Logo GONCE"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 10.5 16 5l11 5.5v13L16 29 5 23.5v-13Z" stroke="white" stroke-width="2" stroke-linejoin="round"/><path d="M5.5 11 16 16.5 26.5 11M16 16.5V28" stroke="white" stroke-width="2" stroke-linejoin="round"/><path d="m11 8 11 5.5" stroke="#B7E4C7" stroke-width="2.5" stroke-linecap="round"/></svg></span><span>Gonce<span style="color:#f4a62a">.</span></span></div><div class="search"><span>⌕</span><input id="search" placeholder="Cari produk atau toko..." oninput="render()"></div><div class="nav"><button class="secondary" onclick="openCart()">Keranjang <span id="cartCount">0</span></button><button type="button" class="qris-nav-btn" onclick="showQris()" aria-label="Lihat QRIS">▦ QRIS</button></div></div></header>
@@ -1950,7 +2131,7 @@ body {
  </button>
  <button type="button" class="service-tile" onclick="openGonsen()">
    <span class="gojek-icon-tag">KIRIM</span>
-   <span class="service-icon" id="serviceIconGonsenService">🛵</span>
+   <span class="service-icon" id="serviceIconGonsen">🛵</span>
    <b>Gonsen</b>
  </button>
  <button type="button" class="service-tile" onclick="openTopUpModal()">
@@ -1960,7 +2141,7 @@ body {
  </button>
  <button type="button" class="service-tile" onclick="openDriverModal()">
    <span class="gojek-icon-tag">MITRA</span>
-   <span class="service-icon" id="serviceIconGonsen">🛵</span>
+   <span class="service-icon" id="serviceIconDriver">👤</span>
    <b>Driver</b>
  </button>
  <button type="button" class="service-tile" onclick="showAdmin()">
@@ -1972,15 +2153,6 @@ body {
   <span>🍔 Jajan praktis &amp; hemat di Mitra Food Gonce</span>
   <span class="gojek-strip-arrow">→</span>
 </div>
-<section class="food-market-view hidden" id="foodMarketView">
- <div class="food-back"><button class="secondary" type="button" onclick="showAllProducts()">← Kembali ke GONCE</button></div>
- <article class="food-banner" id="gonceFoodBannerCard" aria-label="Banner Mitra Food">
-  <img id="gonceFoodBannerImg" class="food-banner-bg hidden" src="" alt="Banner Mitra Food">
-  <div id="gonceFoodBannerScrim" class="food-banner-scrim hidden" aria-hidden="true"></div>
- </article>
- <div class="sectionhead"><h2>Mitra Food</h2><span class="muted" style="font-size:12px">Pilih toko untuk melihat menu</span></div>
- <div class="store-grid" id="foodStoreGrid"></div>
-</section>
 <div class="section hidden" id="mitraSection"><div class="sectionhead"><h2>Seluruh Mitra Toko</h2><button class="secondary" onclick="showAllProducts()">Lihat semua produk</button></div><div class="store-grid" id="storeGrid"></div></div>
 <div class="section" id="categorySection"><div class="sectionhead"><h2>Kategori Produk</h2><button class="secondary" type="button" onclick="showMitra()" style="padding:7px 11px;font-size:12px">Daftar Mitra Toko</button></div><div id="categoryChips" class="category-chips"></div></div>
 <div class="section" id="recommendSection">
@@ -1993,7 +2165,44 @@ body {
   </div>
   <div id="recommendations" class="products" onclick="showFood()"></div>
 </div>
-<div class="section" id="productSection"><div id="foodStoreBannerDetail" class="food-store-banner-detail hidden"></div><div id="storeDetailHeader" class="store-detail-header hidden"></div><div id="foodPosterGallery" class="food-poster-gallery hidden"></div><div id="foodPosterOrderPanel" class="food-poster-order-panel hidden"></div><div class="sectionhead" id="productSectionHeading"><h2 id="productHeading">Katalog</h2><button class="secondary" id="clearCategory" onclick="selectCategory('')" style="padding:7px 10px">Semua</button></div><div class="products" id="products"></div></div>
+<div class="section" id="productSection"><div id="storeDetailHeader" class="store-detail-header hidden"></div><div class="sectionhead" id="productSectionHeading"><h2 id="productHeading">Katalog</h2><button class="secondary" id="clearCategory" onclick="selectCategory('')" style="padding:7px 10px">Semua</button></div><div class="products" id="products"></div></div>
+</section>
+
+<!-- HALAMAN 2: HALAMAN KHUSUS GONFOOD (SEMUA MITRA FOOD) -->
+<section id="foodHubView" class="standalone-page-view hidden" aria-label="Halaman Mitra Food">
+ <div class="standalone-topbar">
+  <button class="standalone-back-btn" type="button" onclick="goHome()">← Beranda GONCE</button>
+  <span class="standalone-page-badge">🍔 Gonfood</span>
+ </div>
+ <article class="food-banner" id="gonceFoodBannerCard" aria-label="Banner Mitra Food">
+  <img id="gonceFoodBannerImg" class="food-banner-bg hidden" src="" alt="Banner Mitra Food">
+  <div id="gonceFoodBannerScrim" class="food-banner-scrim hidden" aria-hidden="true"></div>
+ </article>
+ <div class="food-hub-search-card">
+  <div class="sectionhead" style="margin-bottom:8px">
+   <div>
+    <h2 style="margin:0">Semua Mitra Food</h2>
+    <small class="muted" id="foodHubCountText">Pilih toko Mitra Food untuk membuka halaman menu &amp; poster</small>
+   </div>
+  </div>
+  <div class="food-hub-search-box">
+   <span>⌕</span>
+   <input id="foodHubSearchInput" type="search" placeholder="Cari nama warung, kedai, atau alamat Mitra Food..." oninput="renderFoodHubPage()">
+  </div>
+ </div>
+ <div class="store-grid food-hub-store-grid" id="foodStoreGrid"></div>
+</section>
+
+<!-- HALAMAN 3: HALAMAN KHUSUS TOKO MITRA FOOD (DAFTAR MENU & PEMESANAN) -->
+<section id="foodStoreView" class="standalone-page-view hidden" aria-label="Halaman Detail Toko Mitra Food">
+ <div class="standalone-topbar">
+  <button class="standalone-back-btn" type="button" onclick="backToFood()">← Semua Mitra Food</button>
+  <button class="standalone-home-link" type="button" onclick="goHome()">Beranda</button>
+ </div>
+ <div id="foodStoreBannerDetail" class="food-store-banner-detail hidden"></div>
+ <div id="foodStoreProfileHeader" class="store-detail-header"></div>
+ <div id="foodPosterGallery" class="food-poster-gallery"></div>
+ <div id="foodPosterOrderPanel" class="food-poster-order-panel"></div>
 </section>
 <section id="adminView" class="hidden">
 <div class="admin-pro-topbar">
@@ -2021,8 +2230,8 @@ body {
 // Panel Admin tanpa Supabase Authentication. Jangan gunakan service_role key.
 // Ambil Project URL dan anon/publishable key dari Supabase > Settings > API.
 // JANGAN gunakan service_role key di aplikasi frontend.
-const SUPABASE_URL="https://jaepuvhpdsodevpwinxa.supabase.co";
-const SUPABASE_ANON_KEY="sb_publishable_x0ll4X7iV7yfi3lniTUWQw_sD8L1J13";
+const SUPABASE_URL="https://kdzohnnitdajvmuoxsbr.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_28-lTLozR-vfgGTzG6PULw_1dqa0dxn";
 const BANNER_KEY="bariklana_banners_v2";
 let db=null,stores=[],products=[],orders=[],cart=[],categories=[],selectedCategory="",selectedStoreId="",homeMode="all",foodFlow=false,activeAdminTab="dashboard",adminProductStoreFilter="all";
 let banners=[];
@@ -2033,7 +2242,8 @@ let rideFareSettings={base_fare:5000,price_per_km:3000,minimum_fare:10000};
 let carFareSettings={base_fare:10000,price_per_km:5000,minimum_fare:15000};
 let ridePickupPoint=null,rideDestinationPoint=null,rideDistanceKm=null,rideEstimatedFare=null;
 let carPickupPoint=null,carDestinationPoint=null,carDistanceKm=null,carEstimatedFare=null;
-const SERVICE_ICON_DEFAULTS={ride:"🏍️",food:"🍔",mitra:"🏪",car:"🚗",terdekat:"📍",saldo:"👛",topup:"💳",gonsen:"🛵",admin:"🛡️"};
+const SERVICE_ICON_KEYS=["ride","food","car","terdekat","gonsen","topup","driver","admin"];
+const SERVICE_ICON_DEFAULTS={ride:"🏍️",food:"🍔",car:"🚗",terdekat:"📍",gonsen:"🛵",topup:"💳",driver:"👤",admin:"🛡️",saldo:"👛",mitra:"🏪"};
 const money=n=>"Rp"+Number(n||0).toLocaleString("id-ID");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const img=(url)=>url||"";
@@ -2278,70 +2488,169 @@ async function saveBrandLogo(){
  }catch(e){alert("Gagal menyimpan logo GONCE: "+(e.message||e));}
 }
 function renderServiceIcons(){
- const ids={ride:"serviceIconRide",food:"serviceIconFood",mitra:"serviceIconMitra",car:"serviceIconCar",terdekat:"serviceIconTerdekat",topup:"serviceIconTopUp",gonsen:"serviceIconGonsen",gonsenService:"serviceIconGonsenService",admin:"serviceIconAdmin"};
- for(const key of Object.keys(ids)){
-  const el=document.getElementById(ids[key]);if(!el)continue;
-  const iconKey=key==="gonsenService"?"gonsen":key;
-  const value=serviceIcons[iconKey]||"";
-  const fallback=key==="gonsenService"?"📦":(SERVICE_ICON_DEFAULTS[iconKey]||"✨");
-  el.innerHTML=value?`<img src="${esc(value)}" alt="Ikon ${iconKey}" onerror="this.parentElement.textContent='${fallback}'">`:fallback;
+ const mapIds={
+  ride:"serviceIconRide",
+  food:"serviceIconFood",
+  car:"serviceIconCar",
+  terdekat:"serviceIconTerdekat",
+  gonsen:"serviceIconGonsen",
+  topup:"serviceIconTopUp",
+  driver:"serviceIconDriver",
+  admin:"serviceIconAdmin"
+ };
+ for(const key of Object.keys(mapIds)){
+  const el=document.getElementById(mapIds[key]);
+  if(!el)continue;
+  const value=String(serviceIcons[key]||"").trim();
+  const fallback=SERVICE_ICON_DEFAULTS[key]||"✨";
+  el.innerHTML=value?`<img src="${esc(value)}" alt="Ikon ${key}" onerror="this.parentElement.textContent='${fallback}'">`:fallback;
  }
 }
+function setActiveUserPage(pageName){
+ const homeEl=document.getElementById("homeView");
+ const foodHubEl=document.getElementById("foodHubView");
+ const foodStoreEl=document.getElementById("foodStoreView");
+ const adminEl=document.getElementById("adminView");
+ if(adminEl && !adminEl.classList.contains("hidden") && pageName!=="admin"){
+  adminEl.classList.add("hidden");
+ }
+ if(homeEl)homeEl.classList.toggle("hidden",pageName!=="home");
+ if(foodHubEl)foodHubEl.classList.toggle("hidden",pageName!=="food-hub");
+ if(foodStoreEl)foodStoreEl.classList.toggle("hidden",pageName!=="food-store");
+}
+
+function renderFoodHubPage(){
+ renderFoodBanner();
+ const q=(document.getElementById("foodHubSearchInput")?.value||document.getElementById("search")?.value||"").trim().toLocaleLowerCase("id");
+ const foodOnlyStores=stores.filter(st=>st.store_type==="food");
+ const allFoodStores=foodOnlyStores.length?foodOnlyStores:stores.filter(st=>!st.store_type||st.store_type==="food");
+ const filteredFoodStores=allFoodStores.filter(st=>!q||[st.name,st.address,st.description].join(" ").toLocaleLowerCase("id").includes(q));
+ const countEl=document.getElementById("foodHubCountText");
+ if(countEl){
+  if(filteredFoodStores.length){
+   const label=foodOnlyStores.length?"Mitra Food":"Mitra Kuliner / Toko";
+   countEl.textContent=`Menampilkan ${filteredFoodStores.length} dari ${allFoodStores.length} ${label} tersedia`;
+  }else{
+   countEl.textContent="Belum ada Mitra Food yang cocok";
+  }
+ }
+ const foodStoreGrid=document.getElementById("foodStoreGrid");
+ if(foodStoreGrid){
+  foodStoreGrid.innerHTML=filteredFoodStores.map(st=>{
+   const posterCount=Array.isArray(st.food_poster_urls)?st.food_poster_urls.length:0;
+   const logoSrc=img(st.image_url||st.food_banner_url||"");
+   const badgeLabel=st.store_type==="food"?"Mitra Food":"Toko Terdaftar";
+   return `<button class="food-hub-store-card" type="button" aria-label="Buka menu ${esc(st.name)}" onclick="openFoodStorePage('${st.id}')">
+    <span class="food-hub-store-logo">${logoSrc?`<img src="${esc(logoSrc)}" alt="Logo ${esc(st.name)}" loading="lazy" onerror="this.parentElement.innerHTML='<span class=\'food-hub-logo-fallback\'>🍽️</span>'">`:`<span class="food-hub-logo-fallback">🍽️</span>`}</span>
+    <span class="food-hub-store-info">
+     <span class="food-hub-store-tag">${esc(badgeLabel)}</span>
+     <b>${esc(st.name||"Mitra Kuliner")}</b>
+     <small>${esc(st.address||st.description||"Siap melayani pesanan via GONCE")}</small>
+    </span>
+    <span class="food-hub-store-cta">${posterCount?`Lihat ${posterCount} Poster Menu →`:"Buka Daftar Menu →"}</span>
+   </button>`;
+  }).join("")||`<div class="food-hub-empty-card">
+    <b>${q?"Mitra Food tidak ditemukan":"Belum ada Mitra Food terdaftar"}</b>
+    <p>${q?"Coba kata kunci lain atau bersihkan pencarian untuk melihat semua Mitra Food.":"Tambahkan toko dengan tipe Mitra Food di Panel Admin agar daftar warung/kedai dan logonya tampil di halaman ini."}</p>
+    <div class="food-hub-empty-actions">
+      ${q?`<button type="button" class="food-hub-empty-btn secondary" onclick="const el=document.getElementById('foodHubSearchInput');if(el)el.value='';renderFoodHubPage();">Reset Pencarian</button>`:""}
+      <button type="button" class="food-hub-empty-btn" onclick="showAdmin()">Buka Panel Admin</button>
+    </div>
+   </div>`;
+ }
+}
+function renderFoodStoreDetailPage(){
+ const activeStore=stores.find(x=>x.id===selectedStoreId && x.store_type==="food");
+ if(!activeStore){
+  showFood();
+  return;
+ }
+ const foodBannerDetail=document.getElementById("foodStoreBannerDetail");
+ if(foodBannerDetail){
+  foodBannerDetail.classList.remove("hidden");
+  foodBannerDetail.innerHTML=activeStore.food_banner_url
+   ?`<img src="${esc(activeStore.food_banner_url)}" alt="Banner ${esc(activeStore.name)}">`
+   :`<div class="food-store-banner-placeholder">${esc(activeStore.name)}<br>Selamat datang di Mitra Food GONCE</div>`;
+ }
+ const profileHeader=document.getElementById("foodStoreProfileHeader");
+ if(profileHeader){
+  profileHeader.innerHTML=`${activeStore.image_url?`<img src="${esc(activeStore.image_url)}" alt="Logo ${esc(activeStore.name)}">`:`<span class="store-detail-fallback">🍽️</span>`}<div><b>${esc(activeStore.name)}</b><small>${esc(activeStore.address||activeStore.description||"Mitra Food GONCE")}</small></div>`;
+ }
+ const posterGallery=document.getElementById("foodPosterGallery");
+ const posters=Array.isArray(activeStore.food_poster_urls)?activeStore.food_poster_urls:[];
+ if(posterGallery){
+  posterGallery.innerHTML=`<div class="food-poster-title">Daftar Menu &amp; Poster (${posters.length})</div>`+(
+   posters.map((url,i)=>`<img src="${esc(url)}" alt="Poster Menu ${i+1} ${esc(activeStore.name)}" loading="lazy">`).join("")
+   ||'<div class="empty">Daftar menu &amp; poster belum diunggah oleh toko ini.</div>'
+  );
+ }
+ const orderPanel=document.getElementById("foodPosterOrderPanel");
+ if(orderPanel){
+  if(posterOrderStoreId!==activeStore.id){
+   posterOrderStoreId=activeStore.id;
+   posterOrderPoint=null;
+   posterOrderDistanceKm=null;
+   posterOrderFee=null;
+  }
+  orderPanel.innerHTML=renderFoodPosterOrderForm(activeStore);
+ }
+}
+
 function render(){
  renderServiceIcons();
- const foodMode=homeMode==="food"||homeMode==="food-store";
- document.getElementById("homeView")?.classList.toggle("food-view-mode",foodMode);
- document.getElementById("foodMarketView")?.classList.toggle("hidden",homeMode!=="food");
+ if(homeMode==="food"){
+  setActiveUserPage("food-hub");
+  renderFoodHubPage();
+  updateCart();
+  return;
+ }
+ if(homeMode==="food-store"){
+  setActiveUserPage("food-store");
+  renderFoodStoreDetailPage();
+  updateCart();
+  return;
+ }
+ setActiveUserPage("home");
  const mitraSection=document.getElementById("mitraSection");if(mitraSection)mitraSection.classList.toggle("hidden",homeMode!=="mitra");
  const categorySection=document.getElementById("categorySection"),recommendSection=document.getElementById("recommendSection");
  if(categorySection)categorySection.classList.toggle("hidden",homeMode!=="all"||!!selectedStoreId);
  if(recommendSection)recommendSection.classList.toggle("hidden",homeMode!=="all"||!!selectedStoreId);
  const productSection=document.getElementById("productSection");
  const detailHeader=document.getElementById("storeDetailHeader");
- const foodBannerDetail=document.getElementById("foodStoreBannerDetail");
  const activeStore=stores.find(x=>x.id===selectedStoreId);
- if(foodBannerDetail){const showFoodBanner=!!activeStore&&activeStore.store_type==="food";foodBannerDetail.classList.toggle("hidden",!showFoodBanner);foodBannerDetail.innerHTML=showFoodBanner?(activeStore.food_banner_url?`<img src="${esc(activeStore.food_banner_url)}" alt="Banner ${esc(activeStore.name)}">`:`<div class="food-store-banner-placeholder">${esc(activeStore.name)}<br>Selamat datang di Mitra Food</div>`):"";}
  if(detailHeader){detailHeader.classList.toggle("hidden",!activeStore);detailHeader.innerHTML=activeStore?`${activeStore.image_url?`<img src="${esc(activeStore.image_url)}" alt="Logo ${esc(activeStore.name)}">`:`<span class="store-detail-fallback">🏪</span>`}<div><b>${esc(activeStore.name)}</b><small>${esc(activeStore.address||activeStore.description||"")}</small></div>`:"";}
- const posterGallery=document.getElementById("foodPosterGallery");
- const isFoodStore=!!activeStore&&activeStore.store_type==="food";
- if(posterGallery){posterGallery.classList.toggle("hidden",!isFoodStore);posterGallery.innerHTML=isFoodStore?`<div class="food-poster-title">Daftar Menu &amp; Poster</div>${(Array.isArray(activeStore.food_poster_urls)?activeStore.food_poster_urls:[]).map((url,i)=>`<img src="${esc(url)}" alt="Poster ${i+1} ${esc(activeStore.name)}" loading="lazy">`).join("")||'<div class="empty">Poster menu belum tersedia.</div>'}`:"";}
- const orderPanel=document.getElementById("foodPosterOrderPanel");if(orderPanel){if(isFoodStore&&posterOrderStoreId!==activeStore.id){posterOrderStoreId=activeStore.id;posterOrderPoint=null;posterOrderDistanceKm=null;posterOrderFee=null;}if(!isFoodStore)posterOrderStoreId=null;orderPanel.classList.toggle("hidden",!isFoodStore);orderPanel.innerHTML=isFoodStore?renderFoodPosterOrderForm(activeStore):"";}
- const productHeadingWrap=document.getElementById("productSectionHeading");
- if(productHeadingWrap)productHeadingWrap.classList.toggle("hidden",isFoodStore);
- const productList=document.getElementById("products");
- if(productList)productList.classList.toggle("hidden",isFoodStore);
  const makeStoreTiles=list=>list.map(st=>`<button class="store-tile" type="button" aria-label="Lihat produk ${esc(st.name)}" onclick="openStore('${st.id}')"><span class="store-logo-frame">${st.image_url?`<img src="${esc(st.image_url)}" alt="Logo ${esc(st.name)}" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('store-logo-error')">`:`<span class="store-logo-fallback">🏪</span>`}</span><b>${esc(st.name)}</b></button>`).join("");
  const storeGrid=document.getElementById("storeGrid");if(storeGrid)storeGrid.innerHTML=makeStoreTiles(stores.filter(st=>st.store_type!=="food"))||'<div class="empty" style="grid-column:1/-1">Belum ada toko Mitra umum.</div>';
- const foodStoreGrid=document.getElementById("foodStoreGrid");if(foodStoreGrid)foodStoreGrid.innerHTML=makeStoreTiles(stores.filter(st=>st.store_type==="food"))||'<div class="empty" style="grid-column:1/-1">Belum ada Mitra Food. Admin dapat mengubah jenis toko menjadi Food melalui Kelola Toko.</div>';
  const q=(document.getElementById("search")?.value||"").trim().toLocaleLowerCase("id");
  if(productSection){
-   const showProductList=homeMode!=="mitra"&&(!!selectedStoreId||(!foodFlow&&!!q)||(!foodFlow&&!!selectedCategory));
+   const showProductList=homeMode!=="mitra"&&(!!selectedStoreId||!!q||!!selectedCategory);
    productSection.classList.toggle("hidden",!showProductList);
    productSection.classList.toggle("store-detail-mode",!!selectedStoreId);
  }
  const categoryNames=[...new Set([...categories.map(c=>c.name),...products.map(p=>p.category).filter(Boolean)])].sort((a,b)=>a.localeCompare(b,"id"));
  const chip=document.getElementById("categoryChips");
  if(chip)chip.innerHTML=`<button class="category-chip ${selectedCategory==="__recommended"?"active":""}" onclick="selectCategory('__recommended')">⭐ Rekomendasi</button>`+
- categoryNames.map(c=>`<button class="category-chip ${selectedCategory===c?"active":""}" onclick="selectCategory('${esc(c).replace(/'/g,"\\'")}')">${esc(c)}</button>`).join("");
- const match=p=>{const owner=stores.find(s=>s.id===p.store_id);return (!selectedStoreId||p.store_id===selectedStoreId)&&(!foodFlow?owner?.store_type!=="food":owner?.store_type==="food")&&(!q||[p.name,p.category,owner?.name].join(" ").toLocaleLowerCase("id").includes(q));};
+ categoryNames.map(c=>`<button class="category-chip ${selectedCategory===c?"active":""}" onclick="selectCategory('${esc(c).replace(/'/g,"\'")}')">${esc(c)}</button>`).join("");
+ const match=p=>{const owner=stores.find(s=>s.id===p.store_id);return (!selectedStoreId||p.store_id===selectedStoreId)&&(owner?.store_type!=="food")&&(!q||[p.name,p.category,owner?.name].join(" ").toLocaleLowerCase("id").includes(q));};
  const featured=products.filter(p=>p.is_featured&&match(p));
  const rec=document.getElementById("recommendations");
  if(rec)rec.innerHTML=featured.slice(0,4).map(productCard).join("")||'<div class="empty" style="grid-column:1/-1">Belum ada rekomendasi yang tersedia.</div>';
- const filtered=products.filter(p=>match(p)&&(homeMode!=="food"||p.is_featured)&&(!selectedCategory||(selectedCategory==="__recommended"?p.is_featured:p.category===selectedCategory)));
+ const filtered=products.filter(p=>match(p)&&(!selectedCategory||(selectedCategory==="__recommended"?p.is_featured:p.category===selectedCategory)));
  let shown=filtered;
  if(homeMode==="mitra")shown=[];
- if(!q&&!selectedCategory&&homeMode!=="food")shown=products.filter(match).sort((a,b)=>Number(!!b.is_featured)-Number(!!a.is_featured)).slice(0,4);
- document.getElementById("productHeading").textContent=homeMode==="food"?"Produk Rekomendasi":selectedStoreId?(stores.find(x=>x.id===selectedStoreId)?.name||"Produk Toko"):q?"Hasil Pencarian":selectedCategory==="__recommended"?"Produk Rekomendasi":selectedCategory?selectedCategory:"Produk Pilihan";
- const clear=document.getElementById("clearCategory");if(clear){if(selectedStoreId){clear.classList.remove("hidden");clear.textContent=foodFlow?"← Semua Mitra Food":"← Semua Mitra";clear.onclick=foodFlow?backToFood:showMitra;}else{clear.textContent="Semua";clear.onclick=()=>selectCategory("");clear.classList.toggle("hidden",!selectedCategory);}}
+ if(!q&&!selectedCategory)shown=products.filter(match).sort((a,b)=>Number(!!b.is_featured)-Number(!!a.is_featured)).slice(0,4);
+ document.getElementById("productHeading").textContent=selectedStoreId?(stores.find(x=>x.id===selectedStoreId)?.name||"Produk Toko"):q?"Hasil Pencarian":selectedCategory==="__recommended"?"Produk Rekomendasi":selectedCategory?selectedCategory:"Produk Pilihan";
+ const clear=document.getElementById("clearCategory");if(clear){if(selectedStoreId){clear.classList.remove("hidden");clear.textContent="← Semua Mitra";clear.onclick=showMitra;}else{clear.textContent="Semua";clear.onclick=()=>selectCategory("");clear.classList.toggle("hidden",!selectedCategory);}}
  document.getElementById("products").innerHTML=shown.map(productCard).join("")||'<div class="empty" style="grid-column:1/-1">Tidak ada produk pada kategori ini. Pilih kategori lain atau cari produk.</div>';
  updateCart();
 }
 function productCard(p){return `<article class="product"><div class="product-photo"><img src="${esc(img(p.image_url))}" alt="${esc(p.name)}" onerror="this.style.display='none'"></div><div class="pbody">${p.is_featured?`<span class="pin-badge">⭐ Rekomendasi</span>`:""}<div class="pname">${esc(p.name)}</div><div class="price">${money(p.price)}</div><div class="stock">${Number(p.stock)>0?"Stok tersedia: "+p.stock:"Stok habis"}</div><div class="pactions"><button ${Number(p.stock)<=0?"disabled":""} onclick="addCart('${p.id}')">+ Tambah</button></div></div></article>`}
-function showAllProducts(){foodFlow=false;homeMode="all";selectedStoreId="";selectedCategory="";render();document.getElementById("mitraSection")?.classList.add("hidden");}
-function showFood(){foodFlow=true;homeMode="food";selectedStoreId="";selectedCategory="";render();document.getElementById("foodMarketView")?.scrollIntoView({behavior:"smooth",block:"start"});}
-function backToFood(){foodFlow=true;homeMode="food";selectedStoreId="";selectedCategory="";render();document.getElementById("foodMarketView")?.scrollIntoView({behavior:"smooth",block:"start"});}
+function showAllProducts(){foodFlow=false;homeMode="all";selectedStoreId="";selectedCategory="";posterOrderStoreId=null;render();window.scrollTo({top:0,behavior:"smooth"});}
+function showFood(){foodFlow=true;homeMode="food";selectedStoreId="";selectedCategory="";posterOrderStoreId=null;render();window.scrollTo({top:0,behavior:"smooth"});}
+function backToFood(){foodFlow=true;homeMode="food";selectedStoreId="";selectedCategory="";posterOrderStoreId=null;render();window.scrollTo({top:0,behavior:"smooth"});}
+function openFoodStorePage(id){const st=stores.find(x=>x.id===id);if(!st)return;if(st.store_type!=="food"){openStore(id);return;}foodFlow=true;homeMode="food-store";selectedStoreId=id;selectedCategory="";render();window.scrollTo({top:0,behavior:"smooth"});}
 function showMitra(){foodFlow=false;homeMode="mitra";selectedStoreId="";selectedCategory="";render();document.getElementById("mitraSection")?.scrollIntoView({behavior:"smooth",block:"start"});}
-function openStore(id){selectedStoreId=id;selectedCategory="";homeMode=foodFlow?"food-store":"all";render();document.getElementById("productHeading")?.scrollIntoView({behavior:"smooth",block:"start"});}
+function openStore(id){const st=stores.find(x=>x.id===id);if(st?.store_type==="food"){openFoodStorePage(id);return;}foodFlow=false;selectedStoreId=id;selectedCategory="";homeMode="all";render();document.getElementById("productHeading")?.scrollIntoView({behavior:"smooth",block:"start"});}
 function openRide(){
  ridePickupPoint=null;rideDestinationPoint=null;rideDistanceKm=null;rideEstimatedFare=null;
  Object.keys(rideMaps).forEach(k=>{if(rideMaps[k]){rideMaps[k].remove();rideMaps[k]=null;rideMarkers[k]=null;}});
@@ -3023,8 +3332,8 @@ function confirmDriverRegistration(){
  window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`,"_blank");
 }
 
-function goHome(){document.getElementById("homeView").classList.remove("hidden");document.getElementById("adminView").classList.add("hidden");showAllProducts();}
-function showAdmin(){document.getElementById("homeView").classList.add("hidden");document.getElementById("adminView").classList.remove("hidden");updateAdminAuth()}
+function goHome(){document.getElementById("adminView")?.classList.add("hidden");showAllProducts();}
+function showAdmin(){document.getElementById("homeView")?.classList.add("hidden");document.getElementById("foodHubView")?.classList.add("hidden");document.getElementById("foodStoreView")?.classList.add("hidden");document.getElementById("adminView")?.classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});updateAdminAuth();}
 function updateAdminAuth(){
   const loginBox=document.getElementById("adminLogin"),app=document.getElementById("adminApp");
   if(loginBox) loginBox.classList.add("hidden");
@@ -3099,20 +3408,20 @@ async function renderAdminPage(){
  </section>
 
  <section class="section" id="adminServiceIconsSection" data-admin-group="brand">
-  <div class="adminhead"><div><h2>Ikon Layanan Pengguna</h2><span class="muted">Atur gambar Ride, Food, Car, Saldo, TopUp, Driver, Terdekat &amp; Admin</span></div></div>
-  <p class="muted">Unggah gambar ikon dari galeri HP. Gunakan gambar persegi (1:1), sederhana, dan beresolusi baik agar tampilan GONCE terlihat konsisten.</p>
+  <div class="adminhead"><div><h2>Ikon Layanan Pengguna &amp; Admin</h2><span class="muted">Urutan 1–8: Gonride, Gonfood, Goncar, Terdekat, Gonsen, TopUp, Driver &amp; Admin</span></div></div>
+  <p class="muted">Pilih gambar ikon dari galeri HP sesuai urutan layanan. Gambar ditampilkan utuh tanpa terpotong dan disinkronkan ke halaman pengguna.</p>
   <div class="admin-icon-grid-4">
-   <div class="admin-icon-card"><div class="admin-icon-thumb" id="adminPreviewRide">🏍️</div><div class="admin-icon-name">Ride</div><label class="admin-icon-file-label" for="iconRideFile">Pilih File</label><input id="iconRideFile" class="admin-icon-file-input" type="file" accept="image/*,.jpg,.jpeg,.png,.webp" onchange="previewServiceIcon('ride')"><button class="admin-icon-reset-btn" type="button" onclick="resetServiceIcon('ride')">Ikon awal</button></div>
-   <div class="admin-icon-card"><div class="admin-icon-thumb" id="adminPreviewFood">🍔</div><div class="admin-icon-name">Food</div><label class="admin-icon-file-label" for="iconFoodFile">Pilih File</label><input id="iconFoodFile" class="admin-icon-file-input" type="file" accept="image/*,.jpg,.jpeg,.png,.webp" onchange="previewServiceIcon('food')"><button class="admin-icon-reset-btn" type="button" onclick="resetServiceIcon('food')">Ikon awal</button></div>
-   <div class="admin-icon-card"><div class="admin-icon-thumb" id="adminPreviewCar">🚗</div><div class="admin-icon-name">Car</div><label class="admin-icon-file-label" for="iconCarFile">Pilih File</label><input id="iconCarFile" class="admin-icon-file-input" type="file" accept="image/*,.jpg,.jpeg,.png,.webp" onchange="previewServiceIcon('car')"><button class="admin-icon-reset-btn" type="button" onclick="resetServiceIcon('car')">Ikon awal</button></div>
-   <div class="admin-icon-card"><div class="admin-icon-thumb" id="adminPreviewSaldo">👛</div><div class="admin-icon-name">Saldo</div><label class="admin-icon-file-label" for="iconSaldoFile">Pilih File</label><input id="iconSaldoFile" class="admin-icon-file-input" type="file" accept="image/*,.jpg,.jpeg,.png,.webp" onchange="previewServiceIcon('saldo')"><button class="admin-icon-reset-btn" type="button" onclick="resetServiceIcon('saldo')">Ikon awal</button></div>
-   <div class="admin-icon-card"><div class="admin-icon-thumb" id="adminPreviewTopUp">💳</div><div class="admin-icon-name">TopUp</div><label class="admin-icon-file-label" for="iconTopUpFile">Pilih File</label><input id="iconTopUpFile" class="admin-icon-file-input" type="file" accept="image/*,.jpg,.jpeg,.png,.webp" onchange="previewServiceIcon('topup')"><button class="admin-icon-reset-btn" type="button" onclick="resetServiceIcon('topup')">Ikon awal</button></div>
-   <div class="admin-icon-card"><div class="admin-icon-thumb" id="adminPreviewGonsen">🛵</div><div class="admin-icon-name">Driver</div><label class="admin-icon-file-label" for="iconGonsenFile">Pilih File</label><input id="iconGonsenFile" class="admin-icon-file-input" type="file" accept="image/*,.jpg,.jpeg,.png,.webp" onchange="previewServiceIcon('gonsen')"><button class="admin-icon-reset-btn" type="button" onclick="resetServiceIcon('gonsen')">Ikon awal</button></div>
-   <div class="admin-icon-card"><div class="admin-icon-thumb" id="adminPreviewTerdekat">📍</div><div class="admin-icon-name">Terdekat</div><label class="admin-icon-file-label" for="iconTerdekatFile">Pilih File</label><input id="iconTerdekatFile" class="admin-icon-file-input" type="file" accept="image/*,.jpg,.jpeg,.png,.webp" onchange="previewServiceIcon('terdekat')"><button class="admin-icon-reset-btn" type="button" onclick="resetServiceIcon('terdekat')">Ikon awal</button></div>
-   <div class="admin-icon-card"><div class="admin-icon-thumb" id="adminPreviewAdmin">🛡️</div><div class="admin-icon-name">Admin</div><label class="admin-icon-file-label" for="iconAdminFile">Pilih File</label><input id="iconAdminFile" class="admin-icon-file-input" type="file" accept="image/*,.jpg,.jpeg,.png,.webp" onchange="previewServiceIcon('admin')"><button class="admin-icon-reset-btn" type="button" onclick="resetServiceIcon('admin')">Ikon awal</button></div>
+   <div class="admin-icon-card"><div class="admin-icon-thumb" id="adminPreviewRide">🏍️</div><div class="admin-icon-name">1. Gonride</div><label class="admin-icon-file-label" for="iconRideFile">Pilih File</label><input id="iconRideFile" class="admin-icon-file-input" type="file" accept="image/*,.jpg,.jpeg,.png,.webp" onchange="previewServiceIcon('ride')"><button class="admin-icon-reset-btn" type="button" onclick="resetServiceIcon('ride')">Ikon awal</button></div>
+   <div class="admin-icon-card"><div class="admin-icon-thumb" id="adminPreviewFood">🍔</div><div class="admin-icon-name">2. Gonfood</div><label class="admin-icon-file-label" for="iconFoodFile">Pilih File</label><input id="iconFoodFile" class="admin-icon-file-input" type="file" accept="image/*,.jpg,.jpeg,.png,.webp" onchange="previewServiceIcon('food')"><button class="admin-icon-reset-btn" type="button" onclick="resetServiceIcon('food')">Ikon awal</button></div>
+   <div class="admin-icon-card"><div class="admin-icon-thumb" id="adminPreviewCar">🚗</div><div class="admin-icon-name">3. Goncar</div><label class="admin-icon-file-label" for="iconCarFile">Pilih File</label><input id="iconCarFile" class="admin-icon-file-input" type="file" accept="image/*,.jpg,.jpeg,.png,.webp" onchange="previewServiceIcon('car')"><button class="admin-icon-reset-btn" type="button" onclick="resetServiceIcon('car')">Ikon awal</button></div>
+   <div class="admin-icon-card"><div class="admin-icon-thumb" id="adminPreviewTerdekat">📍</div><div class="admin-icon-name">4. Terdekat</div><label class="admin-icon-file-label" for="iconTerdekatFile">Pilih File</label><input id="iconTerdekatFile" class="admin-icon-file-input" type="file" accept="image/*,.jpg,.jpeg,.png,.webp" onchange="previewServiceIcon('terdekat')"><button class="admin-icon-reset-btn" type="button" onclick="resetServiceIcon('terdekat')">Ikon awal</button></div>
+   <div class="admin-icon-card"><div class="admin-icon-thumb" id="adminPreviewGonsen">🛵</div><div class="admin-icon-name">5. Gonsen</div><label class="admin-icon-file-label" for="iconGonsenFile">Pilih File</label><input id="iconGonsenFile" class="admin-icon-file-input" type="file" accept="image/*,.jpg,.jpeg,.png,.webp" onchange="previewServiceIcon('gonsen')"><button class="admin-icon-reset-btn" type="button" onclick="resetServiceIcon('gonsen')">Ikon awal</button></div>
+   <div class="admin-icon-card"><div class="admin-icon-thumb" id="adminPreviewTopUp">💳</div><div class="admin-icon-name">6. TopUp</div><label class="admin-icon-file-label" for="iconTopUpFile">Pilih File</label><input id="iconTopUpFile" class="admin-icon-file-input" type="file" accept="image/*,.jpg,.jpeg,.png,.webp" onchange="previewServiceIcon('topup')"><button class="admin-icon-reset-btn" type="button" onclick="resetServiceIcon('topup')">Ikon awal</button></div>
+   <div class="admin-icon-card"><div class="admin-icon-thumb" id="adminPreviewDriver">👤</div><div class="admin-icon-name">7. Driver</div><label class="admin-icon-file-label" for="iconDriverFile">Pilih File</label><input id="iconDriverFile" class="admin-icon-file-input" type="file" accept="image/*,.jpg,.jpeg,.png,.webp" onchange="previewServiceIcon('driver')"><button class="admin-icon-reset-btn" type="button" onclick="resetServiceIcon('driver')">Ikon awal</button></div>
+   <div class="admin-icon-card"><div class="admin-icon-thumb" id="adminPreviewAdmin">🛡️</div><div class="admin-icon-name">8. Admin</div><label class="admin-icon-file-label" for="iconAdminFile">Pilih File</label><input id="iconAdminFile" class="admin-icon-file-input" type="file" accept="image/*,.jpg,.jpeg,.png,.webp" onchange="previewServiceIcon('admin')"><button class="admin-icon-reset-btn" type="button" onclick="resetServiceIcon('admin')">Ikon awal</button></div>
   </div>
   <div class="gonce-admin-actions"><button type="button" class="admin-icon-save-btn" onclick="saveServiceIcons()">Simpan Gambar Ikon</button></div>
-  <div class="notice" style="margin-top:12px">Gambar ikon disimpan di Supabase sehingga perubahan tampil untuk semua pengguna, bukan hanya HP Admin. Jalankan SQL terbaru satu kali untuk membuat tabel pengaturan ikon.</div>
+  <div class="notice" style="margin-top:12px">Gambar ikon disimpan di Supabase (kunci <code>service_icons</code>) sehingga perubahan tampil rapi dan berurutan untuk semua pengguna.</div>
  </section>
 
  <section class="section fare-pro-section" id="adminRideFareSection" data-admin-group="tarif">
@@ -3188,7 +3497,7 @@ async function renderAdminPage(){
   <div class="notice" style="margin-top:12px"><b>PERINGATAN:</b> Tanpa Authentication, siapa pun yang mengetahui tautan dapat mengakses Panel Admin dan mengubah data.</div>
  </section>`;
  syncAdminFoodBannerForm();
- for(const key of ["ride","food","car","terdekat","saldo","topup","gonsen","admin"]){const sfx=SERVICE_ICON_DOM_SUFFIX[key]||(key[0].toUpperCase()+key.slice(1));const el=document.getElementById(`adminPreview${sfx}`);if(el){const value=serviceIcons[key];el.innerHTML=value?`<img src="${esc(value)}" alt="Pratinjau ikon ${key}">`:SERVICE_ICON_DEFAULTS[key];}}
+ syncAdminServiceIconPreviews();
  refreshAdminSaldoGonsenPanel();
 }
 async function dashboard(){return renderAdminPage()}
@@ -3396,47 +3705,94 @@ async function saveProduct(id){
   alert("Gagal menyimpan produk: "+(e?.message||e));
  }
 }
-const SERVICE_ICON_DOM_SUFFIX={ride:"Ride",food:"Food",car:"Car",terdekat:"Terdekat",saldo:"Saldo",topup:"TopUp",gonsen:"Gonsen",admin:"Admin"};
+const SERVICE_ICON_DOM_SUFFIX={
+ ride:"Ride",
+ food:"Food",
+ car:"Car",
+ terdekat:"Terdekat",
+ gonsen:"Gonsen",
+ topup:"TopUp",
+ driver:"Driver",
+ admin:"Admin"
+};
+const pendingServiceIconDrafts={};
 
-function serviceIconFileToJpeg(file,maxSide=420,quality=.84){
+function getServiceIconSuffix(key){
+ return SERVICE_ICON_DOM_SUFFIX[key]||(key[0].toUpperCase()+key.slice(1));
+}
+
+function setAdminIconPreviewElement(key,src){
+ const sfx=getServiceIconSuffix(key);
+ const el=document.getElementById(`adminPreview${sfx}`);
+ if(!el)return;
+ const fallback=SERVICE_ICON_DEFAULTS[key]||"✨";
+ const cleanSrc=String(src||"").trim();
+ el.innerHTML=cleanSrc?`<img src="${esc(cleanSrc)}" alt="Pratinjau ikon ${key}" onerror="this.parentElement.textContent='${fallback}'">`:fallback;
+}
+
+function syncAdminServiceIconPreviews(){
+ for(const key of SERVICE_ICON_KEYS){
+  const activeSrc=pendingServiceIconDrafts[key]||serviceIcons[key]||"";
+  setAdminIconPreviewElement(key,activeSrc);
+ }
+}
+
+function readUploadedIconDataUrl(file,maxSide=512,quality=.9){
  return new Promise((resolve,reject)=>{
-  if(!file){resolve("");return}
+  if(!file){resolve("");return;}
   const type=String(file.type||"").toLowerCase();
-  if(type && !type.startsWith("image/")){reject(new Error("Pilih file gambar dari galeri."));return}
+  if(type && !type.startsWith("image/")){reject(new Error("Pilih file gambar dari galeri."));return;}
   const reader=new FileReader();
-  reader.onload=e=>{
+  reader.onload=ev=>{
+   const raw=String(ev.target?.result||"");
    const im=new Image();
    im.onload=()=>{
-    const side=Math.min(im.naturalWidth||im.width,im.naturalHeight||im.height);
-    const sx=((im.naturalWidth||im.width)-side)/2;
-    const sy=((im.naturalHeight||im.height)-side)/2;
-    const scale=Math.min(1,maxSide/side);
-    const out=Math.max(1,Math.round(side*scale));
-    const c=document.createElement("canvas");c.width=out;c.height=out;
-    const ctx=c.getContext("2d");
-    if(!ctx){reject(new Error("Browser tidak dapat memproses gambar."));return}
-    ctx.drawImage(im,sx,sy,side,side,0,0,out,out);
-    const data=c.toDataURL("image/jpeg",quality);
-    if(!data||!data.startsWith("data:image/jpeg;base64,")){reject(new Error("Gambar JPG gagal diproses."));return}
-    resolve(data);
+    const w=im.naturalWidth||im.width||1;
+    const h=im.naturalHeight||im.height||1;
+    const longest=Math.max(w,h);
+    const scale=longest>maxSide?(maxSide/longest):1;
+    const outW=Math.max(1,Math.round(w*scale));
+    const outH=Math.max(1,Math.round(h*scale));
+    const canvas=document.createElement("canvas");
+    canvas.width=outW;
+    canvas.height=outH;
+    const ctx=canvas.getContext("2d");
+    if(!ctx){resolve(raw);return;}
+    ctx.clearRect(0,0,outW,outH);
+    ctx.drawImage(im,0,0,outW,outH);
+    const isTransparentPng=type==="image/png"||raw.startsWith("data:image/png");
+    const outData=isTransparentPng?canvas.toDataURL("image/png"):canvas.toDataURL("image/jpeg",quality);
+    resolve(outData||raw);
    };
-   im.onerror=()=>reject(new Error("Gambar tidak dapat dibaca. Coba pilih file gambar lain."));
-   im.src=e.target.result;
+   im.onerror=()=>resolve(raw);
+   im.src=raw;
   };
   reader.onerror=()=>reject(new Error("Gagal membaca file gambar."));
   reader.readAsDataURL(file);
  });
 }
 
-function previewServiceIcon(key){
- const sfx=SERVICE_ICON_DOM_SUFFIX[key]||(key[0].toUpperCase()+key.slice(1));
- const file=document.getElementById(`icon${sfx}File`)?.files?.[0];if(!file)return;
- const reader=new FileReader();reader.onload=()=>{const el=document.getElementById(`adminPreview${sfx}`);if(el)el.innerHTML=`<img src="${reader.result}" alt="Pratinjau ikon ${key}">`;};reader.readAsDataURL(file);
+async function previewServiceIcon(key){
+ const sfx=getServiceIconSuffix(key);
+ const input=document.getElementById(`icon${sfx}File`);
+ const file=input?.files?.[0];
+ if(!file)return;
+ try{
+  const dataUrl=await readUploadedIconDataUrl(file,512,.9);
+  pendingServiceIconDrafts[key]=dataUrl;
+  setAdminIconPreviewElement(key,dataUrl);
+ }catch(e){
+  alert(e?.message||"Gagal memuat pratinjau ikon.");
+ }
 }
+
 async function resetServiceIcon(key){
- const sfx=SERVICE_ICON_DOM_SUFFIX[key]||(key[0].toUpperCase()+key.slice(1));
- serviceIcons[key]="";const input=document.getElementById(`icon${sfx}File`);if(input)input.value="";
- const preview=document.getElementById(`adminPreview${sfx}`);if(preview)preview.textContent=SERVICE_ICON_DEFAULTS[key]||"✨";
+ const sfx=getServiceIconSuffix(key);
+ delete pendingServiceIconDrafts[key];
+ serviceIcons[key]="";
+ const input=document.getElementById(`icon${sfx}File`);
+ if(input)input.value="";
+ setAdminIconPreviewElement(key,"");
  try{localStorage.setItem("gonce_service_icons",JSON.stringify(serviceIcons));}catch{}
  renderServiceIcons();
  if(db){
@@ -3448,33 +3804,38 @@ async function resetServiceIcon(key){
   }
  }
 }
+
 async function saveServiceIcons(){
- const next={...serviceIcons};
- const keys=["ride","food","car","terdekat","saldo","topup","gonsen","admin"];
- for(const key of keys){
-  const sfx=SERVICE_ICON_DOM_SUFFIX[key]||(key[0].toUpperCase()+key.slice(1));
-  const input=document.getElementById(`icon${sfx}File`),file=input?.files?.[0];
+ const next={};
+ for(const key of SERVICE_ICON_KEYS){
+  next[key]=String(serviceIcons[key]||"").trim();
+ }
+ for(const key of SERVICE_ICON_KEYS){
+  const sfx=getServiceIconSuffix(key);
+  const input=document.getElementById(`icon${sfx}File`);
+  const file=input?.files?.[0];
   if(file){
-   try{next[key]=await serviceIconFileToJpeg(file,420,.84);}
-   catch{
-    next[key]=await new Promise((res,rej)=>{const r=new FileReader();r.onload=ev=>res(ev.target.result);r.onerror=rej;r.readAsDataURL(file);});
-   }
+   next[key]=await readUploadedIconDataUrl(file,512,.9);
+  }else if(pendingServiceIconDrafts[key]){
+   next[key]=pendingServiceIconDrafts[key];
   }
  }
- serviceIcons=next;
- try{localStorage.setItem("gonce_service_icons",JSON.stringify(next));}catch{}
+ SERVICE_ICON_KEYS.forEach(k=>delete pendingServiceIconDrafts[k]);
+ serviceIcons={...serviceIcons,...next};
+ try{localStorage.setItem("gonce_service_icons",JSON.stringify(serviceIcons));}catch{}
  if(db){
   try{
-   const result=await db.from("app_settings").upsert({key:"service_icons",value:JSON.stringify(next),updated_at:new Date().toISOString()},{onConflict:"key"});
+   const result=await db.from("app_settings").upsert({key:"service_icons",value:JSON.stringify(serviceIcons),updated_at:new Date().toISOString()},{onConflict:"key"});
    if(result.error)throw result.error;
   }catch(e){
    renderServiceIcons();
+   syncAdminServiceIconPreviews();
    alert("Ikon tersimpan di perangkat ini, namun gagal sinkron ke Supabase: "+(e.message||e));
    return;
   }
  }
  renderServiceIcons();
- alert("Gambar ikon layanan berhasil disimpan.");
+ alert("Gambar ikon layanan berhasil disimpan dan diselaraskan.");
  if(typeof renderAdminPage==="function")await renderAdminPage();
 }
 
@@ -3864,6 +4225,201 @@ function openTopUpModal(){
     font-weight: 700 !important;
     box-shadow: none !important;
   }
+
+/* GONCE Icon Alignment & Uncropped Display Fix v3.1 */
+.service-menu[aria-label="Layanan GONCE"] .service-icon {
+  background: #F4FBF6 !important;
+  border: 1px solid #C8E9D0 !important;
+}
+.service-menu[aria-label="Layanan GONCE"] .service-icon img,
+.admin-icon-thumb img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  padding: 4px !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+.admin-icon-grid-4 {
+  align-items: stretch !important;
+}
+.admin-icon-card {
+  justify-content: space-between !important;
+}
+
+/* =========================================================
+   HALAMAN TERPISAH GONFOOD & DETAIL TOKO MITRA FOOD (v4)
+   ========================================================= */
+.standalone-page-view {
+  padding: 12px 0 28px;
+  animation: goncePageFadeIn 0.18s ease;
+}
+@keyframes goncePageFadeIn {
+  from { opacity: 0.7; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.standalone-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 2px 0 12px;
+  padding: 10px 12px;
+  background: #FFFFFF;
+  border: 1px solid #DFECE3;
+  border-radius: 16px;
+  box-shadow: 0 3px 12px rgba(16, 24, 40, 0.04);
+}
+.standalone-back-btn {
+  background: #E8F8EC !important;
+  color: #007A0A !important;
+  border: 1px solid #BDE6C7 !important;
+  border-radius: 999px !important;
+  padding: 8px 14px !important;
+  font-size: 12.5px !important;
+  font-weight: 800 !important;
+  box-shadow: none !important;
+}
+.standalone-home-link {
+  background: #F4F6F8 !important;
+  color: #374151 !important;
+  border: 1px solid #E2E8F0 !important;
+  border-radius: 999px !important;
+  padding: 7px 12px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+.standalone-page-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #00880C 0%, #00AA13 100%);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 800;
+}
+.food-hub-search-card {
+  background: #FFFFFF;
+  border: 1px solid #E2ECE5;
+  border-radius: 18px;
+  padding: 14px;
+  margin: 12px 0 14px;
+  box-shadow: 0 4px 14px rgba(16, 24, 40, 0.04);
+}
+.food-hub-search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #F8FAFC;
+  border: 1.5px solid #D8E4DC;
+  border-radius: 12px;
+  padding: 9px 12px;
+}
+.food-hub-search-box span {
+  color: #00880C;
+  font-weight: 800;
+  font-size: 15px;
+}
+.food-hub-search-box input {
+  border: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  width: 100%;
+  font-size: 13.5px;
+  color: #111827;
+  box-shadow: none !important;
+}
+.food-hub-search-box input:focus {
+  outline: none !important;
+}
+.food-hub-store-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (min-width: 680px) {
+  .food-hub-store-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.food-hub-store-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  background: #FFFFFF !important;
+  border: 1px solid #DCEAE0 !important;
+  border-radius: 18px !important;
+  padding: 10px !important;
+  box-shadow: 0 5px 16px rgba(16, 24, 40, 0.05) !important;
+  color: #111827 !important;
+  gap: 8px;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.food-hub-store-card:active {
+  transform: scale(0.985);
+}
+.food-hub-store-logo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 14px;
+  background: #F4FAF6;
+  border: 1px solid #E4EFE7;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font-size: 38px;
+}
+.food-hub-store-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 6px;
+  display: block;
+}
+.food-hub-store-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.food-hub-store-info b {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #111827;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.food-hub-store-info small {
+  font-size: 11.5px;
+  color: #6B7280;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.food-hub-store-cta {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: #E8F8EC;
+  color: #007A0A;
+  font-size: 11.5px;
+  font-weight: 800;
+}
 </style>
 
  <div class="topup-pro-card">
