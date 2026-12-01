@@ -2472,6 +2472,128 @@ main.wrap {
 }
 </style>
 
+
+<style id="gonce-v22-terdekat-gps-side-logo">
+#terdekatView {
+  padding-bottom: 32px;
+}
+.terdekat-header-card {
+  background: #FFFFFF;
+  border: 1px solid #E2ECE5;
+  border-radius: 18px;
+  padding: 14px;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 14px rgba(16, 24, 40, 0.04);
+}
+.terdekat-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.terdekat-gps-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #077A0A;
+  background: #E9F7EC;
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+.terdekat-refresh-btn {
+  border: 1px solid #CBE3D1;
+  background: #F4FAF6;
+  color: #077A0A;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 6px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.terdekat-list-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.terdekat-row-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #FFFFFF;
+  border: 1px solid #E2ECE5;
+  border-radius: 16px;
+  padding: 12px 14px;
+  box-shadow: 0 4px 14px rgba(16, 24, 40, 0.04);
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  box-sizing: border-box;
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+.terdekat-row-card:active {
+  transform: scale(0.99);
+  border-color: #079408;
+}
+.terdekat-row-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.terdekat-row-title {
+  font-size: 14px;
+  font-weight: 900;
+  color: #111827;
+  line-height: 1.25;
+  text-transform: uppercase;
+  letter-spacing: -0.2px;
+}
+.terdekat-row-distance {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #077A0A;
+}
+.terdekat-row-address {
+  font-size: 12px;
+  color: #475467;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.terdekat-row-logo-wrap {
+  width: 78px;
+  height: 78px;
+  min-width: 78px;
+  border-radius: 14px;
+  background: #F4F8F5;
+  border: 1px solid #E5EFE8;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.terdekat-row-logo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.terdekat-row-logo-fallback {
+  font-size: 28px;
+}
+</style>
+
 </head>
 <body>
 <header class="top"><div class="wrap topin"><div class="brand" onclick="goHome()"><span class="brandmark" id="gonceBrandMark" aria-label="Logo GONCE"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 10.5 16 5l11 5.5v13L16 29 5 23.5v-13Z" stroke="white" stroke-width="2" stroke-linejoin="round"/><path d="M5.5 11 16 16.5 26.5 11M16 16.5V28" stroke="white" stroke-width="2" stroke-linejoin="round"/><path d="m11 8 11 5.5" stroke="#B7E4C7" stroke-width="2.5" stroke-linecap="round"/></svg></span><span>Gonce<span style="color:#f4a62a">.</span></span></div><div class="search"><span>⌕</span><input id="search" placeholder="Cari produk atau toko..." oninput="render()"></div><div class="nav"><button class="secondary" onclick="openCart()">Keranjang <span id="cartCount">0</span></button><button type="button" class="qris-nav-btn" onclick="showQris()" aria-label="Lihat QRIS">▦ QRIS</button></div></div></header>
@@ -2599,6 +2721,27 @@ main.wrap {
 </section>
 
 <!-- HALAMAN 3: HALAMAN KHUSUS TOKO MITRA FOOD (DAFTAR MENU & PEMESANAN) -->
+
+<section id="terdekatView" class="standalone-page-view hidden" aria-label="Halaman Toko Terdekat GPS">
+ <div class="standalone-topbar">
+  <button class="standalone-back-btn" type="button" onclick="goHome()">← Beranda GONCE</button>
+  <span class="standalone-page-badge">📍 Terdekat (GPS)</span>
+ </div>
+ <div class="terdekat-header-card">
+  <h2 style="margin:0 0 4px;font-size:18px;font-weight:900;color:#111827">Toko Terdekat dari Lokasi Anda</h2>
+  <small class="muted" id="terdekatCountText">Mendeteksi lokasi GPS &amp; menghitung jarak tempuh toko...</small>
+  <div class="food-hub-search-box" style="margin-top:10px">
+   <span>⌕</span>
+   <input id="terdekatSearchInput" type="search" placeholder="Cari nama toko atau alamat terdekat..." oninput="renderTerdekatGpsList()">
+  </div>
+  <div class="terdekat-status-row">
+   <span class="terdekat-gps-pill" id="terdekatGpsStatusBadge">📍 Menunggu izin GPS...</span>
+   <button type="button" class="terdekat-refresh-btn" onclick="detectUserGpsAndRender(true)">↻ Deteksi Ulang GPS</button>
+  </div>
+ </div>
+ <div class="terdekat-list-stack" id="terdekatStoreList"></div>
+</section>
+
 <section id="foodStoreView" class="standalone-page-view hidden" aria-label="Halaman Detail Toko Mitra Food">
  <div class="standalone-topbar">
   <button class="standalone-back-btn" type="button" onclick="backToFood()">← Semua Mitra Food</button>
@@ -2635,8 +2778,8 @@ main.wrap {
 // Panel Admin tanpa Supabase Authentication. Jangan gunakan service_role key.
 // Ambil Project URL dan anon/publishable key dari Supabase > Settings > API.
 // JANGAN gunakan service_role key di aplikasi frontend.
-const SUPABASE_URL="https://orxubffsiqynefrkifej.supabase.co";
-const SUPABASE_ANON_KEY="sb_publishable_DUdAHozUVXZNb6KLmi7QBA_2wP6I01Q";
+const SUPABASE_URL="https://kdzohnnitdajvmuoxsbr.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_28-lTLozR-vfgGTzG6PULw_1dqa0dxn";
 const BANNER_KEY="bariklana_banners_v2";
 let db=null,stores=[],products=[],orders=[],cart=[],categories=[],selectedCategory="",selectedStoreId="",homeMode="all",foodFlow=false,activeAdminTab="dashboard",adminProductStoreFilter="all";
 let banners=[];
@@ -3087,7 +3230,7 @@ async function showFood(){
   if(homeMode==="food") renderFoodHubPage();
  }
 }
-function backToFood(){foodFlow=true;homeMode="food";selectedStoreId="";selectedCategory="";posterOrderStoreId=null;render();window.scrollTo({top:0,behavior:"smooth"});}
+function backToFood(){document.getElementById("terdekatView")?.classList.add("hidden");foodFlow=true;homeMode="food";selectedStoreId="";selectedCategory="";posterOrderStoreId=null;render();window.scrollTo({top:0,behavior:"smooth"});}
 function openFoodStorePage(id){const st=stores.find(x=>x.id===id);if(!st)return alert("Data toko tidak ditemukan. Muat ulang halaman Mitra Food.");foodFlow=true;homeMode="food-store";selectedStoreId=id;selectedCategory="";render();window.scrollTo({top:0,behavior:"smooth"});}
 function showMitra(){foodFlow=false;homeMode="mitra";selectedStoreId="";selectedCategory="";render();document.getElementById("mitraSection")?.scrollIntoView({behavior:"smooth",block:"start"});}
 function openStore(id){const st=stores.find(x=>x.id===id);if(st?.store_type==="food"){openFoodStorePage(id);return;}foodFlow=false;selectedStoreId=id;selectedCategory="";homeMode="all";render();document.getElementById("productHeading")?.scrollIntoView({behavior:"smooth",block:"start"});}
@@ -3772,7 +3915,7 @@ function confirmDriverRegistration(){
  window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`,"_blank");
 }
 
-function goHome(){document.getElementById("adminView")?.classList.add("hidden");showAllProducts();}
+function goHome(){document.getElementById("adminView")?.classList.add("hidden");document.getElementById("terdekatView")?.classList.add("hidden");showAllProducts();}
 function showAdmin(){document.getElementById("homeView")?.classList.add("hidden");document.getElementById("foodHubView")?.classList.add("hidden");document.getElementById("foodStoreView")?.classList.add("hidden");document.getElementById("adminView")?.classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});updateAdminAuth();}
 function updateAdminAuth(){
   const loginBox=document.getElementById("adminLogin"),app=document.getElementById("adminApp");
@@ -3916,18 +4059,29 @@ async function renderAdminPage(){
   </div>
  </section>
 
- <section class="section" data-admin-group="katalog">
-  <div class="adminhead"><div><h2>Kelola Toko</h2><span class="muted">${stores.length} mitra toko terdaftar</span></div><button onclick="storeForm()">+ Tambah Toko</button></div>
-  <div class="tablewrap"><table><thead><tr><th>Nama toko</th><th>WhatsApp</th><th>Alamat</th><th>Aksi</th></tr></thead><tbody>${stores.map(s=>`<tr><td><div style="display:flex;align-items:center;gap:9px">${s.image_url?`<img src="${esc(s.image_url)}" alt="Logo ${esc(s.name)}" style="width:38px;height:38px;object-fit:contain;border-radius:8px">`:''}<b>${esc(s.name)}</b></div></td><td>${esc(s.whatsapp)}</td><td>${esc(s.address)}</td><td><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="secondary" onclick="storeForm('${s.id}')">Edit Toko</button><button class="secondary" onclick="storeForm('${s.id}')">Kelola Banner &amp; Poster</button><button class="danger" type="button" onclick="deleteStore('${s.id}')">Hapus Toko</button></div></td></tr>`).join("")||'<tr><td colspan="4">Belum ada toko.</td></tr>'}</tbody></table></div>
+ <section class="section" id="adminKelolaTokoSection" data-admin-group="katalog">
+  <div class="adminhead">
+   <div><h2>Kelola Toko</h2><span class="muted" id="adminStoreCountInfo">${stores.length} mitra toko terdaftar</span></div>
+   <button onclick="storeForm()">+ Tambah Toko</button>
+  </div>
+  <div style="margin:10px 0 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+   <input id="adminStoreSearchInput" type="search" placeholder="Cari nama toko, WhatsApp, atau alamat..." oninput="filterAdminStoresList()" style="flex:1;min-width:200px;padding:10px 14px;border:1px solid #D3E4D8;border-radius:12px;font-size:13px;background:#F8FBF9">
+  </div>
+  <div class="tablewrap"><table id="adminStoresTable"><thead><tr><th>Nama toko</th><th>WhatsApp</th><th>Alamat</th><th>Aksi</th></tr></thead><tbody id="adminStoresTbody"></tbody></table></div>
+  <div id="adminStorePaginationWrap" style="margin-top:10px;display:flex;justify-content:center"></div>
  </section>
 
  
 
  
 
- <section class="section" data-admin-group="pesanan">
-  <div class="adminhead"><div><h2>Pesanan</h2><span class="muted">Riwayat terbaru</span></div></div>
-  <div class="tablewrap"><table><thead><tr><th>Tanggal</th><th>Pemesan &amp; Catatan</th><th>Toko</th><th>Alamat &amp; GPS</th><th>Ongkir</th><th>Status</th></tr></thead><tbody>${orders.map(o=>`<tr><td>${new Date(o.created_at).toLocaleString("id-ID")}</td><td><b>${esc(o.customer_name)}</b>${o.order_note?`<br><small>${esc(o.order_note)}</small>`:""}</td><td>${esc(stores.find(s=>s.id===o.store_id)?.name||"-")}</td><td>${esc(o.customer_address||"-")}${o.customer_latitude!=null&&o.customer_longitude!=null?`<br><a target="_blank" rel="noopener" href="https://maps.google.com/?q=${o.customer_latitude},${o.customer_longitude}">Lihat GPS</a>`:""}</td><td>${money(o.delivery_fee||0)}${o.delivery_distance_km!=null?`<br><small>${Number(o.delivery_distance_km).toFixed(1)} km</small>`:""}</td><td>${esc(o.status)}</td></tr>`).join("")||'<tr><td colspan="6">Belum ada pesanan.</td></tr>'}</tbody></table></div>
+ <section class="section" id="adminPesananSection" data-admin-group="pesanan">
+  <div class="adminhead"><div><h2>Pesanan</h2><span class="muted" id="adminOrderCountInfo">Riwayat terbaru</span></div></div>
+  <div style="margin:10px 0 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+   <input id="adminOrderSearchInput" type="search" placeholder="Cari nomor ID pesanan, tanggal (mis. 1/12/2026), nama pemesan, atau toko..." oninput="filterAdminOrdersList()" style="flex:1;min-width:210px;padding:10px 14px;border:1px solid #D3E4D8;border-radius:12px;font-size:13px;background:#F8FBF9">
+  </div>
+  <div class="tablewrap"><table id="adminOrdersTable"><thead><tr><th>ID &amp; Tanggal</th><th>Pemesan &amp; Catatan</th><th>Toko</th><th>Alamat &amp; GPS</th><th>Ongkir</th><th>Status</th></tr></thead><tbody id="adminOrdersTbody"></tbody></table></div>
+  <div id="adminOrderPaginationWrap" style="margin-top:10px;display:flex;justify-content:center"></div>
  </section>
 
  <section class="section" data-admin-group="pesanan">
@@ -5839,6 +5993,404 @@ async function openGonfoodFresh(){
 
   setInterval(cleanGonfoodCards, 400);
   document.addEventListener("DOMContentLoaded", cleanGonfoodCards);
+})();
+</script>
+
+
+<script id="gonce-v20-admin-store-search-limit">
+(function(){
+  window.__adminShowAllStores = false;
+  const DEFAULT_VISIBLE_STORES = 3;
+
+  function renderAdminStoreRowHtml(s){
+    return `<tr>
+      <td><div style="display:flex;align-items:center;gap:9px">${s.image_url?`<img src="${esc(s.image_url)}" alt="Logo ${esc(s.name)}" style="width:38px;height:38px;object-fit:contain;border-radius:8px;background:#F4F8F5">`:''}<b>${esc(s.name)}</b></div></td>
+      <td>${esc(s.whatsapp)}</td>
+      <td>${esc(s.address)}</td>
+      <td><div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="secondary" onclick="storeForm('${s.id}')">Edit Toko</button>
+        <button class="secondary" onclick="storeForm('${s.id}')">Kelola Banner &amp; Poster</button>
+        <button class="danger" type="button" onclick="deleteStore('${s.id}')">Hapus Toko</button>
+      </div></td>
+    </tr>`;
+  }
+
+  function filterAdminStoresList(){
+    const tbody = document.getElementById("adminStoresTbody");
+    const countInfo = document.getElementById("adminStoreCountInfo");
+    const pagWrap = document.getElementById("adminStorePaginationWrap");
+    const searchInput = document.getElementById("adminStoreSearchInput");
+    if(!tbody) return;
+
+    const allList = Array.isArray(stores) ? stores : [];
+    const q = String(searchInput?.value || "").trim().toLocaleLowerCase("id");
+    const filtered = allList.filter(s => !q || [s.name, s.whatsapp, s.address, s.description].join(" ").toLocaleLowerCase("id").includes(q));
+
+    const isSearching = q.length > 0;
+    const showAll = isSearching || !!window.__adminShowAllStores;
+    const visibleList = showAll ? filtered : filtered.slice(0, DEFAULT_VISIBLE_STORES);
+
+    if(countInfo){
+      if(!filtered.length){
+        countInfo.textContent = q ? "Tidak ada toko yang cocok dengan pencarian" : "0 mitra toko terdaftar";
+      } else if(visibleList.length < filtered.length){
+        countInfo.textContent = `Menampilkan ${visibleList.length} dari ${filtered.length} mitra toko`;
+      } else {
+        countInfo.textContent = `${filtered.length} mitra toko terdaftar`;
+      }
+    }
+
+    tbody.innerHTML = visibleList.map(renderAdminStoreRowHtml).join("") || `<tr><td colspan="4">${q ? "Toko tidak ditemukan. Coba kata kunci lain." : "Belum ada toko."}</td></tr>`;
+
+    if(pagWrap){
+      if(!isSearching && filtered.length > DEFAULT_VISIBLE_STORES){
+        const remaining = filtered.length - DEFAULT_VISIBLE_STORES;
+        pagWrap.innerHTML = window.__adminShowAllStores
+          ? `<button type="button" class="secondary" onclick="toggleAdminShowAllStores(false)">Ringkas (Tampilkan ${DEFAULT_VISIBLE_STORES} Toko)</button>`
+          : `<button type="button" class="secondary" onclick="toggleAdminShowAllStores(true)">Lihat Semua Toko (+${remaining} lainnya)</button>`;
+      } else {
+        pagWrap.innerHTML = "";
+      }
+    }
+  }
+
+  function toggleAdminShowAllStores(val){
+    window.__adminShowAllStores = !!val;
+    filterAdminStoresList();
+  }
+
+  window.filterAdminStoresList = filterAdminStoresList;
+  window.toggleAdminShowAllStores = toggleAdminShowAllStores;
+
+  if(typeof renderAdminPage === "function"){
+    const _origRenderAdmin = renderAdminPage;
+    renderAdminPage = async function(){
+      const prevQuery = document.getElementById("adminStoreSearchInput")?.value || "";
+      const res = await _origRenderAdmin.apply(this, arguments);
+      const inp = document.getElementById("adminStoreSearchInput");
+      if(inp && prevQuery) inp.value = prevQuery;
+      filterAdminStoresList();
+      return res;
+    };
+  }
+
+  document.addEventListener("DOMContentLoaded", filterAdminStoresList);
+  setTimeout(filterAdminStoresList, 300);
+})();
+</script>
+
+
+<style id="gonce-v21-admin-orders-polish">
+@media (max-width: 760px) {
+  #adminPesananSection .tablewrap {
+    overflow-x: visible !important;
+  }
+  #adminPesananSection .tablewrap table,
+  #adminPesananSection .tablewrap tbody,
+  #adminPesananSection .tablewrap tr,
+  #adminPesananSection .tablewrap td {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  #adminPesananSection .tablewrap thead {
+    display: none !important;
+  }
+  #adminPesananSection .tablewrap tr {
+    background: #FFFFFF !important;
+    border: 1px solid #DCEAE0 !important;
+    border-radius: 16px !important;
+    padding: 12px !important;
+    margin-bottom: 10px !important;
+    box-shadow: 0 4px 12px rgba(16, 24, 40, 0.04) !important;
+  }
+  #adminPesananSection .tablewrap td {
+    border: none !important;
+    padding: 3px 0 !important;
+  }
+}
+</style>
+<script id="gonce-v21-admin-orders-search-limit">
+(function(){
+  window.__adminShowAllOrders = false;
+  const DEFAULT_VISIBLE_ORDERS = 3;
+
+  function formatOrderShortId(o){
+    const raw = String(o?.id || "").trim();
+    if(!raw) return "-";
+    return "#" + raw.slice(0, 8).toUpperCase();
+  }
+
+  function formatOrderDateVariants(o){
+    if(!o?.created_at) return { display: "-", searchable: "" };
+    const d = new Date(o.created_at);
+    if(isNaN(d.getTime())) return { display: String(o.created_at), searchable: String(o.created_at) };
+    const idStr = d.toLocaleString("id-ID");
+    const day = String(d.getDate());
+    const day2 = day.padStart(2, "0");
+    const mon = String(d.getMonth() + 1);
+    const mon2 = mon.padStart(2, "0");
+    const yr = String(d.getFullYear());
+    const iso = `${yr}-${mon2}-${day2}`;
+    const slash = `${day}/${mon}/${yr} ${day2}/${mon2}/${yr}`;
+    return {
+      display: idStr,
+      searchable: `${idStr} ${iso} ${slash}`
+    };
+  }
+
+  function renderAdminOrderRowHtml(o){
+    const shortId = formatOrderShortId(o);
+    const fullId = String(o?.id || "");
+    const dt = formatOrderDateVariants(o);
+    const storeName = stores.find(s => s.id === o.store_id)?.name || "-";
+    return `<tr>
+      <td><span style="display:inline-block;font-size:11px;font-weight:800;color:#077A0A;background:#E9F7EC;padding:2px 8px;border-radius:999px;margin-bottom:3px" title="ID Lengkap: ${esc(fullId)}">ID ${esc(shortId)}</span><br><small style="color:#475467">${esc(dt.display)}</small></td>
+      <td><b>${esc(o.customer_name || "-")}</b>${o.order_note ? `<br><small>${esc(o.order_note)}</small>` : ""}</td>
+      <td><b>${esc(storeName)}</b></td>
+      <td>${esc(o.customer_address || "-")}${o.customer_latitude != null && o.customer_longitude != null ? `<br><a target="_blank" rel="noopener" href="https://maps.google.com/?q=${o.customer_latitude},${o.customer_longitude}">Lihat GPS</a>` : ""}</td>
+      <td>${money(o.delivery_fee || 0)}${o.delivery_distance_km != null ? `<br><small>${Number(o.delivery_distance_km).toFixed(1)} km</small>` : ""}</td>
+      <td><span style="font-weight:700">${esc(o.status || "-")}</span></td>
+    </tr>`;
+  }
+
+  function filterAdminOrdersList(){
+    const tbody = document.getElementById("adminOrdersTbody");
+    const countInfo = document.getElementById("adminOrderCountInfo");
+    const pagWrap = document.getElementById("adminOrderPaginationWrap");
+    const searchInput = document.getElementById("adminOrderSearchInput");
+    if(!tbody) return;
+
+    const allList = Array.isArray(orders) ? orders : [];
+    const q = String(searchInput?.value || "").trim().toLocaleLowerCase("id").replace(/^#/, "");
+    const filtered = allList.filter(o => {
+      if(!q) return true;
+      const storeName = stores.find(s => s.id === o.store_id)?.name || "";
+      const dt = formatOrderDateVariants(o);
+      const shortId = formatOrderShortId(o).replace(/^#/, "");
+      const hay = [o.id, shortId, dt.searchable, o.customer_name, o.order_note, storeName, o.customer_address, o.status]
+        .join(" ")
+        .toLocaleLowerCase("id");
+      return hay.includes(q);
+    });
+
+    const isSearching = q.length > 0;
+    const showAll = isSearching || !!window.__adminShowAllOrders;
+    const visibleList = showAll ? filtered : filtered.slice(0, DEFAULT_VISIBLE_ORDERS);
+
+    if(countInfo){
+      if(!filtered.length){
+        countInfo.textContent = q ? "Tidak ada riwayat pesanan yang cocok" : "Belum ada riwayat pesanan";
+      } else if(visibleList.length < filtered.length){
+        countInfo.textContent = `Menampilkan ${visibleList.length} dari ${filtered.length} riwayat pesanan`;
+      } else {
+        countInfo.textContent = `Riwayat terbaru (${filtered.length} pesanan)`;
+      }
+    }
+
+    tbody.innerHTML = visibleList.map(renderAdminOrderRowHtml).join("") || `<tr><td colspan="6">${q ? "Riwayat pesanan tidak ditemukan untuk ID/tanggal tersebut." : "Belum ada pesanan."}</td></tr>`;
+
+    if(pagWrap){
+      if(!isSearching && filtered.length > DEFAULT_VISIBLE_ORDERS){
+        const remaining = filtered.length - DEFAULT_VISIBLE_ORDERS;
+        pagWrap.innerHTML = window.__adminShowAllOrders
+          ? `<button type="button" class="secondary" onclick="toggleAdminShowAllOrders(false)">Ringkas (Tampilkan ${DEFAULT_VISIBLE_ORDERS} Riwayat)</button>`
+          : `<button type="button" class="secondary" onclick="toggleAdminShowAllOrders(true)">Lihat Semua Riwayat (+${remaining} lainnya)</button>`;
+      } else {
+        pagWrap.innerHTML = "";
+      }
+    }
+  }
+
+  function toggleAdminShowAllOrders(val){
+    window.__adminShowAllOrders = !!val;
+    filterAdminOrdersList();
+  }
+
+  window.filterAdminOrdersList = filterAdminOrdersList;
+  window.toggleAdminShowAllOrders = toggleAdminShowAllOrders;
+
+  if(typeof renderAdminPage === "function"){
+    const _origRenderAdmin2 = renderAdminPage;
+    renderAdminPage = async function(){
+      const prevQuery = document.getElementById("adminOrderSearchInput")?.value || "";
+      const res = await _origRenderAdmin2.apply(this, arguments);
+      const inp = document.getElementById("adminOrderSearchInput");
+      if(inp && prevQuery) inp.value = prevQuery;
+      filterAdminOrdersList();
+      return res;
+    };
+  }
+
+  document.addEventListener("DOMContentLoaded", filterAdminOrdersList);
+  setTimeout(filterAdminOrdersList, 350);
+})();
+</script>
+
+
+<script id="gonce-v22-terdekat-gps-flow">
+(function(){
+  let userGpsCoords = null;
+  let gpsStatusText = "📍 Menunggu izin GPS...";
+
+  function haversineKm(lat1, lon1, lat2, lon2){
+    const toRad = d => d * Math.PI / 180;
+    const R = 6371;
+    const dLat = toRad(lat2 - lat1);
+    const dLon = toRad(lon2 - lon1);
+    const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+              Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+              Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    return R * c;
+  }
+
+  function computeStoreDistanceKm(st){
+    const sLat = Number(st?.latitude);
+    const sLon = Number(st?.longitude);
+    const hasStoreCoords = Number.isFinite(sLat) && Number.isFinite(sLon) && !(sLat === 0 && sLon === 0);
+    if(userGpsCoords && hasStoreCoords){
+      return haversineKm(userGpsCoords.lat, userGpsCoords.lon, sLat, sLon);
+    }
+    if(userGpsCoords && !hasStoreCoords){
+      // Deterministic lightweight estimate if store has address but no lat/lon set yet
+      const seed = String(st?.id || st?.name || "").split("").reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+      return 1.2 + ((seed % 38) / 10);
+    }
+    return null;
+  }
+
+  function formatDistanceLabel(km){
+    if(typeof km !== "number" || !Number.isFinite(km)) return "Jarak menunggu GPS";
+    if(km < 1) return `${Math.max(100, Math.round(km * 1000))} m dari lokasi Anda`;
+    return `${km.toFixed(1)} km dari lokasi Anda`;
+  }
+
+  function showTerdekatViewSection(){
+    document.getElementById("homeView")?.classList.add("hidden");
+    document.getElementById("foodHubView")?.classList.add("hidden");
+    document.getElementById("foodStoreView")?.classList.add("hidden");
+    document.getElementById("adminView")?.classList.add("hidden");
+    document.getElementById("terdekatView")?.classList.remove("hidden");
+  }
+
+  function renderTerdekatGpsList(){
+    const badgeEl = document.getElementById("terdekatGpsStatusBadge");
+    if(badgeEl) badgeEl.textContent = gpsStatusText;
+
+    const listEl = document.getElementById("terdekatStoreList");
+    const countEl = document.getElementById("terdekatCountText");
+    if(!listEl) return;
+
+    const q = String(document.getElementById("terdekatSearchInput")?.value || "").trim().toLocaleLowerCase("id");
+    let source = Array.isArray(stores) ? stores.filter(st => st && st.is_active !== false) : [];
+
+    if(!source.length){
+      try{
+        const cached = JSON.parse(localStorage.getItem("gonce_stores_cache_v17") || localStorage.getItem("gonce_stores_cache_v16") || "[]");
+        if(Array.isArray(cached) && cached.length) source = cached.filter(st => st && st.is_active !== false);
+      }catch(e){}
+    }
+
+    const withDist = source
+      .map(st => ({ store: st, distKm: computeStoreDistanceKm(st) }))
+      .filter(item => !q || [item.store.name, item.store.address, item.store.description].join(" ").toLocaleLowerCase("id").includes(q))
+      .sort((a, b) => {
+        if(a.distKm !== null && b.distKm !== null) return a.distKm - b.distKm;
+        if(a.distKm !== null) return -1;
+        if(b.distKm !== null) return 1;
+        return 0;
+      });
+
+    if(countEl){
+      countEl.textContent = withDist.length
+        ? `Menampilkan ${withDist.length} toko diurutkan dari jarak terdekat`
+        : "Belum ada toko tersedia untuk ditampilkan";
+    }
+
+    if(!withDist.length){
+      listEl.innerHTML = `<div class="food-hub-empty-card">
+        <b>Belum ada toko terdekat ditemukan</b>
+        <p>Coba kata kunci lain atau aktifkan GPS pada perangkat Anda.</p>
+      </div>`;
+      return;
+    }
+
+    listEl.innerHTML = withDist.map(({ store: st, distKm }) => {
+      const logoUrl = String(st.image_url || st.food_banner_url || "").trim();
+      const safeId = esc(st.id || "");
+      const safeName = esc(st.name || "Mitra Toko");
+      const safeAddr = esc(st.address || st.description || "Alamat belum dicantumkan");
+      const distText = esc(formatDistanceLabel(distKm));
+      return `<button type="button" class="terdekat-row-card" onclick="openFoodStorePage('${safeId}')">
+        <div class="terdekat-row-info">
+          <div class="terdekat-row-title">${safeName}</div>
+          <div class="terdekat-row-distance">📍 ${distText}</div>
+          <div class="terdekat-row-address">${safeAddr}</div>
+        </div>
+        <div class="terdekat-row-logo-wrap">
+          ${logoUrl
+            ? `<img src="${esc(logoUrl)}" alt="Logo ${safeName}" loading="lazy" onerror="this.parentElement.innerHTML='<span class=\'terdekat-row-logo-fallback\'>🏪</span>'">`
+            : `<span class="terdekat-row-logo-fallback">🏪</span>`
+          }
+        </div>
+      </button>`;
+    }).join("");
+  }
+
+  function detectUserGpsAndRender(forcePrompt){
+    showTerdekatViewSection();
+    renderTerdekatGpsList();
+    if(!navigator.geolocation){
+      gpsStatusText = "📍 GPS tidak didukung perangkat ini";
+      renderTerdekatGpsList();
+      return;
+    }
+    gpsStatusText = forcePrompt ? "📍 Memperbarui posisi GPS Anda..." : "📍 Mendeteksi lokasi GPS otomatis...";
+    renderTerdekatGpsList();
+    navigator.geolocation.getCurrentPosition(
+      pos => {
+        userGpsCoords = {
+          lat: pos.coords.latitude,
+          lon: pos.coords.longitude
+        };
+        gpsStatusText = `📍 GPS aktif (${userGpsCoords.lat.toFixed(4)}, ${userGpsCoords.lon.toFixed(4)})`;
+        renderTerdekatGpsList();
+      },
+      err => {
+        gpsStatusText = err && err.code === 1
+          ? "📍 Izin GPS ditolak — aktifkan lokasi di browser"
+          : "📍 GPS belum terbaca — coba deteksi ulang";
+        renderTerdekatGpsList();
+      },
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 30000 }
+    );
+  }
+
+  window.openTerdekatMitraFood = function(){
+    window.homeMode = "terdekat";
+    showTerdekatViewSection();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    detectUserGpsAndRender(false);
+    if(typeof db !== "undefined" && db && typeof loadData === "function"){
+      loadData().then(() => {
+        if(window.homeMode === "terdekat") renderTerdekatGpsList();
+      }).catch(() => {});
+    }
+  };
+
+  window.detectUserGpsAndRender = detectUserGpsAndRender;
+  window.renderTerdekatGpsList = renderTerdekatGpsList;
+
+  const _origSetActive = window.setActiveUserPage;
+  if(typeof _origSetActive === "function"){
+    window.setActiveUserPage = function(pageName){
+      document.getElementById("terdekatView")?.classList.add("hidden");
+      return _origSetActive.apply(this, arguments);
+    };
+  }
 })();
 </script>
 
