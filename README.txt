@@ -46,3 +46,11 @@ Perbaikan v9 (Sinkronisasi Langsung Simpan Toko & Halaman Mitra Food):
 - Memastikan toko yang baru disimpan atau diedit di Panel Admin langsung diperbarui pada state lokal (r.data) sekaligus disinkronkan dengan Supabase.
 - Memperbarui fungsi showFood() agar setiap kali halaman Gonfood dibuka, daftar Mitra Food langsung dirender dan disegarkan dari database Supabase secara otomatis.
 \n\nPERBAIKAN v10 - MITRA FOOD\n- Sinkronisasi toko kini membaca semua baris lalu menyaring status aktif di aplikasi agar data lama tidak terlewat.\n- Izin SELECT/INSERT/UPDATE/DELETE untuk tabel stores ditegaskan pada SQL.\n- Jika pembacaan Supabase gagal, halaman Mitra Food kini menampilkan pesan kesalahan dan tombol muat ulang.\n
+
+PERBAIKAN v12 - MITRA FOOD
+- Form Tambah Toko tidak lagi menampilkan pilihan "Mitra Toko (Katalog Utama".
+- Toko baru otomatis disimpan sebagai Mitra Food.
+- Toko lama yang sedang diedit mempertahankan jenis sebelumnya.
+- Halaman Mitra Food mengambil tabel stores secara langsung, tidak menunggu pemuatan seluruh katalog.
+- Jika Supabase tidak merespons, halaman menampilkan pesan kesalahan setelah 15 detik.
+- Data lama dengan label jenis Food yang umum dinormalisasi oleh SQL; toko katalog biasa tidak diubah.

@@ -2425,8 +2425,8 @@ main.wrap {
 // Panel Admin tanpa Supabase Authentication. Jangan gunakan service_role key.
 // Ambil Project URL dan anon/publishable key dari Supabase > Settings > API.
 // JANGAN gunakan service_role key di aplikasi frontend.
-const SUPABASE_URL="https://jaepuvhpdsodevpwinxa.supabase.co";
-const SUPABASE_ANON_KEY="sb_publishable_x0ll4X7iV7yfi3lniTUWQw_sD8L1J13";
+const SUPABASE_URL="https://kdzohnnitdajvmuoxsbr.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_28-lTLozR-vfgGTzG6PULw_1dqa0dxn";
 const BANNER_KEY="bariklana_banners_v2";
 let db=null,stores=[],products=[],orders=[],cart=[],categories=[],selectedCategory="",selectedStoreId="",homeMode="all",foodFlow=false,activeAdminTab="dashboard",adminProductStoreFilter="all";
 let banners=[];
@@ -2721,7 +2721,9 @@ function renderFoodHubPage(){
  const listSource=Array.isArray(stores)?stores.filter(st=>st && st.is_active!==false):[];
  const isFoodStore=st=>{
   const raw=String(st.store_type||"").toLowerCase().trim().replace(/[_-]+/g," ").replace(/\s+/g," ");
-  return ["food","mitra food","gonfood","gon food"].includes(raw);
+  const foodType=["food","mitra food","gonfood","gon food","gonfood mitra","food mitra"].includes(raw);
+  const hasFoodMedia=!!(st.food_banner_url || (Array.isArray(st.food_poster_urls)&&st.food_poster_urls.length));
+  return foodType || hasFoodMedia;
  };
  const filteredFoodStores=listSource.filter(st=>isFoodStore(st)&&(!q||[st.name,st.address,st.description].join(" ").toLocaleLowerCase("id").includes(q)));
  const countEl=document.getElementById("foodHubCountText");
@@ -2861,13 +2863,19 @@ async function showFood(){
   renderFoodHubPage();
   return;
  }
+ let timeoutId;
  try{
-  const result=await loadData();
+  const queryPromise=db.from("stores").select("*").eq("is_active",true).order("created_at",{ascending:false});
+  const timeoutPromise=new Promise((_,reject)=>{timeoutId=setTimeout(()=>reject(new Error("Supabase belum merespons setelah 15 detik. Periksa koneksi internet, URL dan anon key Supabase.")),15000);});
+  const result=await Promise.race([queryPromise,timeoutPromise]);
+  clearTimeout(timeoutId);
   if(homeMode!=="food")return;
-  if(!result || !result.ok)throw (result?.error||new Error("Data toko belum dapat dibaca dari Supabase."));
+  if(result?.error)throw result.error;
+  stores=(result?.data||[]).filter(st=>st && st.is_active!==false);
   window.__gonceFoodLoadError="";
   renderFoodHubPage();
  }catch(error){
+  clearTimeout(timeoutId);
   if(homeMode!=="food")return;
   window.__gonceFoodLoadError=error?.message||String(error);
   renderFoodHubPage();
@@ -3748,7 +3756,7 @@ function storeForm(id){
  const st=stores.find(x=>x.id===id)||{};
  showModal(`<h2>${st.id?"Edit Toko":"Tambah Toko Baru"}</h2>
  <div class="field"><label>Nama toko</label><input id="sName" value="${esc(st.name||"")}" placeholder="Nama toko"></div>
- <div class="field"><label>Jenis Mitra</label><select id="sStoreType"><option value="mitra" ${st.store_type!=="food"?"selected":""}>Mitra Toko (Katalog Utama)</option><option value="food" ${st.store_type==="food"?"selected":""}>Mitra Food</option></select><small class="muted">Toko Food akan tampil hanya di halaman khusus Food.</small></div>
+ <div class="notice" style="margin:8px 0 14px"><b>Jenis toko: Mitra Food</b><br>Toko baru otomatis masuk ke halaman Mitra Food GONCE.</div>
  <div class="field"><label>Nomor WhatsApp</label><input id="sWa" value="${esc(st.whatsapp||"")}" placeholder="08xxxxxxxxxx"></div>
  <div class="field"><label>Alamat toko</label><textarea id="sAddress" placeholder="Alamat lengkap">${esc(st.address||"")}</textarea></div>
  <div class="field"><label>Lokasi toko pada peta</label><div class="geo-search"><input id="storeLocationSearch" type="search" autocomplete="off" placeholder="Cari alamat toko…" oninput="searchMapLocation('storeLocationSearch','storeLocationResults',this.value)"><div id="storeLocationResults" class="geo-results"></div></div><div id="storeMap" class="map-picker"></div><small class="geo-attribution">Pencarian lokasi © OpenStreetMap contributors</small><small class="map-help">Ketuk peta untuk menandai lokasi toko. Admin juga bisa memasukkan koordinat manual.</small><label>Latitude</label><input id="sLat" type="number" step="any" value="${st.latitude??""}" placeholder="-7.25"><label>Longitude</label><input id="sLon" type="number" step="any" value="${st.longitude??""}" placeholder="112.75"><button type="button" class="secondary" onclick="useStoreGPS()">📍 Gunakan GPS Lokasi Toko</button></div>
@@ -3758,7 +3766,7 @@ function storeForm(id){
  <div class="field" id="foodPosterAdminField" style="${st.store_type==="food"?"":"display:none"}"><label>Poster / Daftar Menu Mitra Food (bisa pilih beberapa gambar)</label><input id="sFoodPosters" type="file" accept="image/*,.jpg,.jpeg,.png,.webp" multiple><small class="muted">Unggah maksimal 10 poster menu sebagai gambar utuh. File disimpan di Supabase Storage; jika memilih gambar baru, galeri poster toko ini akan diganti dengan gambar yang dipilih.</small>${Array.isArray(st.food_poster_urls)&&st.food_poster_urls.length?`<div style="margin-top:8px"><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">${st.food_poster_urls.map((u,idx)=>`<div class="gonce-poster-item"><img src="${esc(u)}" alt="Poster menu">${st.id?`<button type="button" class="danger" onclick="clearStoreMedia('${st.id}','food_poster_urls',${idx})">Hapus Poster</button>`:""}</div>`).join("")}</div>${st.id?`<div class="gonce-media-actions"><button type="button" class="danger" onclick="clearStoreMedia('${st.id}','food_poster_urls')">Hapus Semua Poster</button></div>`:""}</div>`:`<small class="muted">Belum ada poster yang diunggah.</small>`}</div>
  <div class="field"><label>Deskripsi</label><input id="sDesc" value="${esc(st.description||"")}" placeholder="Deskripsi toko"></div>
  <button onclick="saveStore('${id||""}')">Simpan Toko</button>`);
- setTimeout(()=>{const type=document.getElementById("sStoreType"),field=document.getElementById("foodBannerAdminField"),posterField=document.getElementById("foodPosterAdminField");if(type){const sync=()=>{if(field)field.style.display=type.value==="food"?"block":"none";if(posterField)posterField.style.display=type.value==="food"?"block":"none";};type.addEventListener("change",sync);sync();}initStoreMap(st.latitude??null,st.longitude??null);},350);
+ setTimeout(()=>{const field=document.getElementById("foodBannerAdminField"),posterField=document.getElementById("foodPosterAdminField");if(field)field.style.display="block";if(posterField)posterField.style.display="block";initStoreMap(st.latitude??null,st.longitude??null);},350);
 }
 let storeMap=null,storeMarker=null;
 function initStoreMap(lat,lon){
@@ -3822,7 +3830,7 @@ async function saveStore(id){
    food_banner_url:foodBanner,
    food_poster_urls:foodPosters,
    description:document.getElementById("sDesc").value.trim(),
-   store_type:document.getElementById("sStoreType")?.value||"mitra",
+   store_type:current?(String(current.store_type||"mitra")):"food",
    is_active:true
   };
   if(!v.name||!v.whatsapp||!v.address) return alert("Nama toko, WhatsApp, dan alamat wajib diisi.");

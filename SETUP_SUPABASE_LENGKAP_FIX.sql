@@ -293,4 +293,12 @@ grant execute on function public.create_food_poster_order(
   uuid, text, text, double precision, double precision, text, numeric, numeric
 ) to anon, authenticated;
 
+
+-- D. NORMALISASI JENIS MITRA FOOD LAMA
+-- Hanya label yang jelas merujuk ke Food yang dinormalisasi; toko katalog umum tidak diubah.
+update public.stores
+set store_type = 'food'
+where lower(trim(coalesce(store_type,''))) in
+  ('food','mitra food','gonfood','gon food','gonfood mitra','food mitra');
+
 commit;
