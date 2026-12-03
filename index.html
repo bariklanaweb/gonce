@@ -2956,10 +2956,10 @@ main.wrap {
 </style>
 
 
-<style id="gonce-v39-goncepay-pink-merah-white-text">
+<style id="gonce-v42-goncepay-circles-and-red-tags">
 .gojek-wallet-bar {
-  background: #FF2A55 !important;
-  border-color: #DB2247 !important;
+  background: #00AA13 !important;
+  border-color: #00880D !important;
   color: #FFFFFF !important;
 }
 .gojek-wallet-bar,
@@ -2970,9 +2970,19 @@ main.wrap {
 .gojek-wallet-bar .goncepay-act-item span:not(.goncepay-circle) {
   color: #FFFFFF !important;
 }
-.gojek-wallet-bar .goncepay-dot,
-.gojek-wallet-bar .goncepay-circle {
+.gojek-wallet-bar .goncepay-dot {
   background: #DC2626 !important;
+}
+.gojek-wallet-bar .goncepay-circle {
+  background: #FFEF00 !important;
+  color: #111111 !important;
+  display: grid !important;
+  place-items: center !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+}
+.gojek-icon-tag.promo-red {
+  background: #DC2626 !important;
+  color: #FFFFFF !important;
 }
 </style>
 
@@ -2996,18 +3006,18 @@ main.wrap {
   </div>
   <div class="goncepay-actions">
     <button type="button" class="goncepay-act-item" onclick="openTopUpModal()">
-      <span class="goncepay-circle">
-        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAACv0lEQVR4nO2dbXbCIBBFMadr0O60LsHuVN2E/RVNSQhfA28mvPurpz1VeJcZEmz15Axwvt1fJb/3vH6fpMcijboBloadijYpKgbTOvQQGmTABoAKPQRKRvcn1Ra8T28R3Z5Me/A+vUQ0fxJrwfu0FtHswa0H79NKxNTiQY8WvnPt5iQu4Ijhz7SYm1hZHTn4LaRakkgFjBa+c3JzrhYwYvgzEnOvEjBy+DO1GRQLYPgfarIoEsDw15Rmki2A4YcpySZLAMOPk5tRsgCGn05OVk2OIkg6SQK4+vNJzSwqgOGXk5LdrgCGX08sQ+4BYIICuPrl2MuSFQBmUwBXvzyhTFkBYFYCuPrbsZUtKwDMv9c1ra3+x8/l/fXl9wEcSR7L15O/kAMpZRm8/z1LIpxjC4LzFmCl/Wyt/pyfa2CZNSsADAWAmZyz036OxJw5KwAMBYChADAUAGbiBozjfLu/WAFgKACMisM46eODnMdDH95BBWg4t0GforIFgYEJ0LD6l6DGwwoAQwFgYALQVx8+3IQHBXoZOq865IaMrkQVN2I5IaTIQoeaA1sQmEnDG9eNyvP6fWIFgKEAMBQAhgLATM7peAfZ0ZgzZwWAoQAwbwFsQ/1YZm2uAmLHDJaOIZwzKOBorNqOpT/Usvg/Yn6rV3EaWoqV0PdYtSBuxu3YypZ7AJhNAawCeUKZsgLABAWwCuTYy5IVAGZXAKugnliG0QqghHJSsktqQZSQT2pm3APAJAtgFaSTk1VWBVBCnNyMslsQJYQpyaZoD6CENaWZFG/ClPChJouqqyBKqM+g+jJ0ZAkScxe5DxhRgtScxYOz9JpyCdKLTfxO+MjV0GJuTY4ijiih1Zz4keYRzH6kuY81Eb2quHur0C6id/uE9WptIlD7lorNEiVDw8UCfAA+rWVoCH2JqsGEKJWiLewt/gB6Rw7JcevuiwAAAABJRU5ErkJggg==" alt="TopUp">
+      <span class="goncepay-circle" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
       </span>
       <span>TopUp</span>
     </button>
     <button type="button" class="goncepay-act-item" onclick="openSaldoModal()">
-      <span class="goncepay-circle">
-        <img src="data:image/png;base64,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" alt="Saldo">
+      <span class="goncepay-circle" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
       </span>
       <span>Saldo</span>
     </button>
-  </div>
+  </div></div>
 </div>
 <div class="promo-wrap" id="promoWrap" aria-label="Banner promo">
  <div class="promo-slider" id="promoSlider"><div class="promo-track" id="promoTrack">
@@ -3024,7 +3034,7 @@ main.wrap {
    <b>Gonride</b>
  </button>
  <button type="button" class="service-tile" onclick="openGonfoodFresh()">
-   <span class="gojek-icon-tag promo">PROMO</span>
+   <span class="gojek-icon-tag promo-red">PROMO</span>
    <span class="service-icon" id="serviceIconFood">🍔</span>
    <b>Gonfood</b>
  </button>
@@ -3034,7 +3044,7 @@ main.wrap {
    <b>Goncar</b>
  </button>
  <button type="button" class="service-tile" onclick="openTerdekatMitraFood()">
-   <span class="gojek-icon-tag promo">GPS</span>
+   <span class="gojek-icon-tag promo-red">GPS</span>
    <span class="service-icon" id="serviceIconTerdekat">📍</span>
    <b>Terdekat</b>
  </button>
@@ -3162,8 +3172,8 @@ main.wrap {
 // Panel Admin tanpa Supabase Authentication. Jangan gunakan service_role key.
 // Ambil Project URL dan anon/publishable key dari Supabase > Settings > API.
 // JANGAN gunakan service_role key di aplikasi frontend.
-const SUPABASE_URL="https://orxubffsiqynefrkifej.supabase.co";
-const SUPABASE_ANON_KEY="sb_publishable_DUdAHozUVXZNb6KLmi7QBA_2wP6I01Q";
+const SUPABASE_URL="https://kdzohnnitdajvmuoxsbr.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_28-lTLozR-vfgGTzG6PULw_1dqa0dxn";
 const BANNER_KEY="bariklana_banners_v2";
 let db=null,stores=[],products=[],orders=[],cart=[],categories=[],selectedCategory="",selectedStoreId="",homeMode="all",foodFlow=false,activeAdminTab="dashboard",adminProductStoreFilter="all";
 let banners=[];
