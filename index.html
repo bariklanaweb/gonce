@@ -2955,6 +2955,27 @@ main.wrap {
 }
 </style>
 
+
+<style id="gonce-v36-goncepay-canario-exact-red">
+.gojek-wallet-bar {
+  background: #FFFF00 !important;
+  border-color: #E2E200 !important;
+  color: #111111 !important;
+}
+.gojek-wallet-bar,
+.gojek-wallet-bar .goncepay-brand-name,
+.gojek-wallet-bar .goncepay-amount,
+.gojek-wallet-bar .goncepay-sub,
+.gojek-wallet-bar .goncepay-act-item,
+.gojek-wallet-bar .goncepay-act-item span:not(.goncepay-circle) {
+  color: #111111 !important;
+}
+.gojek-wallet-bar .goncepay-dot,
+.gojek-wallet-bar .goncepay-circle {
+  background: #DC2626 !important;
+}
+</style>
+
 </head>
 <body>
 <header class="top"><div class="wrap topin"><div class="brand" onclick="goHome()"><span class="brandmark" id="gonceBrandMark" aria-label="Logo GONCE"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 10.5 16 5l11 5.5v13L16 29 5 23.5v-13Z" stroke="white" stroke-width="2" stroke-linejoin="round"/><path d="M5.5 11 16 16.5 26.5 11M16 16.5V28" stroke="white" stroke-width="2" stroke-linejoin="round"/><path d="m11 8 11 5.5" stroke="#B7E4C7" stroke-width="2.5" stroke-linecap="round"/></svg></span><span>Gonce<span style="color:#f4a62a">.</span></span></div><div class="search"><span>⌕</span><input id="search" placeholder="Cari produk atau toko..." oninput="render()"></div><div class="nav"><button class="secondary" onclick="openCart()">Keranjang <span id="cartCount">0</span></button><button type="button" class="qris-nav-btn" onclick="showQris()" aria-label="Lihat QRIS">▦ QRIS</button></div></div></header>
@@ -2970,7 +2991,7 @@ main.wrap {
         <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADgAAAA4CAYAAACohjseAAAS70lEQVR4nO2a+XNd51nHP+9ylrvp6mrfLK+JG29xajsdhpQyMAyl8O8ytDS0QClpEmjS2rEdO7IUy7IWS7ry1V3O8i788B7JTiJnAgRaOpwZzdyxzz33/T7r9/k+RwwK6/kDvuTv+gD/05cG8bs+w//o9Qfvwf8H+H/90t/Wg7z/ajEW4nef33/wHvx/gN/0+n0Ix5Oub9WDXwZ5Ul7+b1/6mx7i98FD/xWDfes5+Pvmxf+VIvO7BPnf6oPuJWcJfzKrFR6O4AnAf4NI91+6T37JPsJ/s+fAKwAKIRDHDw1PctYjpcDhwiFE+HN4BAK8B+uIpKrut+g4QnmwzuG9QwiBlBLnHN57POCcQykFQmCdB+GxLnwXD9ZahJBgw0mUlAjAvmQES3i2cF+NlG/kQe9BygqECCHnBeACfucckZQopRFAlueM+n2sKzGlxVjz4lkVqDiOieOYKIpI0hoqitESPAKLwFsPUuDx4fcFeBc+44JhkeLYByH3vwbgUbhJX+WMEFXuvABlrQMtibQC77HWovFEWlFkOQcHPQ57z+kedOn1eoyGA/qDAXk+4igNvfdIKUnTGvV6g1arSbvdptUapz05yfhEBySURYnUikRFeOdw3gXvi3C2o8jy3iPwSE8VW9/Qgy8XBi8AKVFK4gVYa5DWE2mJGeU82+7y9OkGG0/W2dnc4vlhD+ccznusKQCPlCqEUWVo58E7UEqSJDGt1jhzi8ucOnOG+fl5xtpthJQYE7wvpTwGFTwGUoIxInhWnFzIRD8PkoWrviy+fKMHJ8NBnLF471EIlHf0n/dYe7jCvXt3eLq5SW94iC1K4lpMu9UiSVOSJKFRq6NjjRAe78AYS1mWZKOM/mGfw8MeeW6RMmKsPcbrFy9y+cpV5peWSJIEi8NUHvSA9wIBaCWx1uNdlacnFJ6XAFYdQ3zR0SGRfbBSVRCU92xvbPDRhx9y9+Pb7O/totKI1kSbqalpZmemaI+PkSQpSRwTxTFSiir8Qw5aG3KzPxzyvHvA7vYeTze26B4cIIRgcXGJt27e4vpb12l3ximdw0uBlwJnwxm1kNWR/XH2fbm6HgP0FUDPUb2vcu/oX0tLnMSUWcbKpw/48L33+e1vP8JmBfNzsyydP83M/DwTk5M0m3USHaO0Jo4Vznm8dWgVwtR5hzEG58EJQZkXDPsD9p7t8fjzdR49esTe3j5TU9N899ZNbt66xfzSErkridME63yovl6Eyuz8cf69EuBRz3cEK6PCV4QPjUwDpiy4d/cTfvb377Ly8CG1WsqFc+e4cOEcM0uLNNvjxFGEVhKFAu+QSoCxWBs+K63RWmOso3QGIRTGOZy1WGM42OuyubHJgwcPWX20BgJuvH2Ld37wJ8wuzSKURukIa0LMCSG/1oPHRUZUXcB5h1ay6gAC7x1KSMpsxL1PPuEnf/djHq08YGpqiqvXrnHu7Flm52ZIa3WSJEUrjcJT5gX93oAiz3BlQVGUAMRpTJrWSes1avWUOK3hBGRFhrEJcS2l3moy1m7TaDS5+8knfPCrX2FsyV/+6K/oTHUQUiJcACMlCCVD2J6Qgy8AVq0B70CCsAIhBRKBLw33P7nLP/z477l/5zZnzp7lzevXuXDxAp2pCdKkRiNNSXVEmeUc7O3xbHOb3e0dRoNDTFFSFCVKyNC7pKAzPcn0/DyzCwtMzkxTq40xchZjQ54ncUyjUadeT/nggw/48FfvE8cxP/rrHzLWGQ/5iAxtQoF3AvF1fbA0jjhRpFIzGOXEWlehKVlZ+4yf//RdfvvxR5xeXuadP/5jTp9dZqzTIWnWw2GiiMFBl43P11lfXaP7bA8zGlFmGdYYpIDSOkxpQAr2dnd48nidmbkZvnP1CssXXyNNE0prqMUJAxWT6AStIoQQ/PJff8k//uynTHTa/ODP/pS0XschKIzFe0mkVCAHr/SgFDgX+l+sNUqG5N3d2eYX//hP3LvzCdOT03zve9/j/PlzdCY7RGlK1KiRJhG97W1W7txh/fPHHOzv4YuCSEi09KAcwnm0twjtcF5QDHscHnbp7m9y0NtlZHJev/4mWgSqNzbWYiAVk95z7do1RqMRP//5u/z4x3/L3MIc1968jvEWrWJKPNYD4qu89QVAJbE4vLXEkQbnMUXObz/+iPf+9V9QSvD977/DtevXaDQbJGlKnCZEOmJw0GPl0095vLrC824X4aHeaIAzjAYDrLNYY0MfFZ7ClAQmJihHQ9ZXHtHPMnykuXLtLQwlzoGOIxqtJkIIbr59g7LIePdnP+Xdn/yEpaVF2pNTeEBphSkc6oTZSEOgaV5UjdRYsA6sY2N9nV+99x6HvR7f/8Gf8Mabl6i3myS1GlEck8YxtjCsfvqQh3fvkh12cc4xMzPD0tISUgp2tjZZXV1la3cHrTVxnGC9QaHxzmNMgfOSxysrJGmdxbklOjPTjIYZWgf7q7JgcmqKm2/fYntnk1//+4dce/NN/uKHPyK39pjEn0TWXnBRH7qwVBKFpChzfvNvv+bu3TucO3+em2/fpDMzjZcCoRTgERa6O7s8WV2jGI6QXjDemeTylSucOrWIFzC/uMCTZzt8urqKtSXNepNmo0FnbJxIKPAWLSSycDz85B6/nv8lf/7Xf4MWktJ78qKASCOsYnJminfeeYe1z1f5xT//gmvfvcH0/CKjoiSJY7z9qgePneqlwHjHESve2njCbz76mFqccuvWLSamp3BKICKNkwIhFc5adtY3GOx0UVaQj3LazTYL86dQOsUhmFpcpDMzi5GS3cM+q0+esLK2xtPNLUbDDInCGQdFyfBZl/u/uU13+xlRkgTOGWmEkhSmJIojTp9Z5ubNm2w9fcpH//5rsMExr5qpjwEK55EiMIPhsM+De/d58mSdi29c5PyF89TqDawH4z1CSySC0aDP/s4Oeb8PxoB11Gu1qmJarJAY64jTFJ3EOAdCa0ZZwefrT9jc2SYb5djSoKUiVoLN9Sc8uHcXpMRaezw/SqkxtkQnCZfeuESz0eT+vXv0us+JVRSM9CqAwoNEECPx1mJtyXv/9j4y0Vz97ls022OhP6GIZIwwEGnFsN9jd3cLa4co4RHesbv7jK3tTbJ8gClz9vaesbXxhEGvhySQBqEUuS3Z2dvjea+PB6w3SAWH/QOePF6DokQh0ErhXaCMRQlKRnQmJrlw8TU2n27y+PFjtBDHo+GJOSgA5UEYg5aC+yuPeLT2iPOvXWBhYQGpFd4JcAKNRDuBBPLRgOGwh6FEGocUgqdbG+z/4jkLiwsk9RqbW1vc/vhjssEQJSTWGCweJwT90YjuoEe9XiOMtg5rCw66+5hshFIRxvkwKXiJEJJRnpPWapw5c4ZPP1tl5dFDLl25jJACfwKVedEmXJgYavWI9z94H7zjypVL1Ot1rHNESmKMBe9QKgLnyEcF1hqcM5Teg9IcHHR58PFHjI23aY6Nsbm5yc72Ft6BQOEIc6JzYUIfjDIyU5JEGmsN1jsOBwMGoyG19gQmyxAQ6JmAvCxJtWJiYpLx9jjPdp+RZRlxrcZJyuYxQF8FbJYV3L59m6npaRYXF5Eq5IAVFiFFsCYC5z3G2TDUWo9SktJaisKwv7vPxuYW9WaD4XCENSbIHLY8nsiDFOExzlM6j3Q2DLdCBm6aZTQnZKX3UBUSTxonmDJHRxGnlpZI63VKY0hOjtCXiowMTG5v/znPD/ucWj5Dvd4ERCVXHOkqAudCPVZK44XEeoF1DmsMKlLoOCLPMkajrDJeEJRMNeU7D8aUWGeRWuGcpSwM1guEUKRpjUhHVXGRQbJwDqrJ3XlBaRzNVoulhQUirao++DUAHf5YuDmzvEyn00FJTRRHletDhbXWVkqXIooShFTYyvpCCJI4IU3TcLBKxymNC8RYSKwTOOsxpUUJSSNJUFJgrA3KGp4kqdEcGyPPi2CgI52IoAZorRkOh5TGMLewQJKmr1R4X3gQgRSKVqvF9bfewnvP3t4eWZYhRYRSuvqBEus9xlqSekq92cQTtBNblkQIJsbaJHFKNsooyxLwWO8orcUZgyvDZFGvpSRJhESGexxEccJ4Z5y4nlKUJTiLFKIq9wKtQnQcHHSpNxtMz8wgtMKaE7r8ywCPLB7FMW9cuky92WR9Y52nT7eqQwYrOufwzlMYQ63RYnJmFhXFOOcweY4pcibH2sx0OiRKV+a32LLAlgbvLNI7WrWUyXabSEpMWQSyL2Biapoz587hrUMpgbEl3psQ6FUV2d/fZzAccHp5mWarFQTlE0YleLnIVEUj0opz5y9Q5AW3b3/Ezs42aa1Gp6NIZYoQAu+hKAz1Wp3p6VniNGU0HCCFwBhDHEfMzUyDEOx2u4zyDKQnigRKSWKl6Yy1mRjvIPE4Z1CyhlSKuYVFTp85S5YXVUoE/ca5IO4OhkP2D7rEaY3ZuXlcBU0pdSKb+cJ2KdwUGM3Zs6cZjQbcv3+fx48fI6UkiqYwRuCUDlXTFCwsLXNq+QwPuvuUrgwDqBM005TZToc0iugPhxTW4J1Da00tTUmjGIGnNCVKKSyeqdl5btz6Hq32GNY5TGmDblMp4cYYDp4/Z2+/y+XLV5mang2FrsJwIsAjt4tK6PUVFWs0x1heXqY/GLC+vs7GxgZRFDHebpMhkEkcZMFUcOHiJfaebbKxuoIrilDRvCDWMVPjEzTSOlmRgZAowB2JREIg4xikZHxiku/euMX511/HeUFe2lB5yzK0gThmf3eX1dVVZmbmWD59hjiNw5BQRaAQX600xyFqKxUtsMyQkzMz8xSlIcsKtre3iKIIKQSdTofSakZ5iZKSheXTXHrzBnmZ8/izR5AXRFIjRSjxqY6IpaoqsMOrMKKV3oKSNDsTvH71Gtdv3KDeHKMoDEJIpHQopZHe0N3vsra2jrWe8xdeY2p6Bu+CkZSSFNaivi4HjzwIQXW2riRSivn5hVDqy4Jnu8+OtVE9Hh6X6Agdac6+9jpeerROWHv4GcP+AOUB7yot1ONcNXYLEQSjKKI9PcWlN69x4+0/Ynp2EWervukdhSnIspzhcMTq6uccHh5y+dJlTp1aDmQ83IzQMhSgk0L0ZYAQtkIhFwXGepIkYX5+HmtL7ty5w/bODkIIzKJjZnqKKIrJrUOndc69/h1qaZOx9iRPVlbY29ml1+9hrcF7VzXuCK007fE2c8unOHXhHBcvX2FmfonCgxIC4z2lsRjj6e4/Z2Njg/39LmfPnuM7b1wiTRs475GVDmOMfeUG+kWROcq/6j+UUlgbDhVFEWfPnMU6y72799jZ2aHIDUVRMD05TbPRxMcaVMrC8nkmJ+Z4evo8K589ZGvrKaNshPMOISCSEa3WGItLy5y7cJ7O3DxRo46x4I3BSkFRGoajIb1ej83NTfb395mbm+XK1SvUG/VqMK/WbVISlmmveFfnSPi1VZ8RVMvMij1IPFJIlBZkWcbjtTUePHzA84NDarU6UxNTTM/M0Gq1kUrRiGJqUUSWDRkMDxnlQ3qDHnlZoKSgphPGm+PUGy2SJMVLTUHgp9aUjLIReVGwt7/LxpMNyqJgYnKSq1evMjMzS2kdSiqchNJYdKwQAqzzyK8D6Cu6pJRC2LCKUUJhXYmSQaVWUjDKcna2t1lbW2N7excdaZr1Fu2xcdrtDq16HS1AR5KkluA1FCYP+zwvSKSmpmLy3GBLixdhNiytZZQNODjY57B3SPegixCCmdlZzp09y9z8PM5ZIh2RG48TDqUlpfEoLXEWlDhBkzlyq/BhOULVUMOe0eMJOSEcOG+J4pSZuUVUlFBvtugeHHD4/JDRcMhoMOCwHnTSNA3Fx0nQkUJFEd5B4TMOracsDYHIC/rDAb3+If1Bn1EWpo9arcap5WXmFxcYHxvDVItQJf3xdjlMuWH0oppOvuLBw8y8WFZX+v0Xb6sWeh6CMK3C7s85hsMhu7u77O3u0u92w9LSe3QUE0UaKSVKR0RxIAYCifMOZwI5L4qSoswxpSE3JQ5PrVFnYrzD3Pwcnckp0nqKRFBhwHkQUh1NUF+YAcUJqtNLy5evv44a6csPdM6R5zlFXtDb3+ew12N42Kc/HAZS7d2xgUSl9wB45yiNwZowLkVRRL1Rp90ZY2yszcTEBPVGA6GjY3pyBAjAC3n01C+cUZ4gG/6nAH4RrEAphfMOW1qU95RFzmHvkP5wQJHn5EVJkWcUZRn2i7x4kUAphdKqWmXXabZatJp1hFaoOAkAXvrNsHZ78Rle2ml+GwCPrV9NFEce8Xi89WgZRh5vbNBcrKUsSsqyCLNeVZWPWpGKNHEUEcUxkdJIrap3ARyOF95++Xf5EhX7VgEe/dirXuoJb0B4dLU8F4QQxgfeqWRgG0f5C0ERECKs7GylEkgpkaJiO0fA/hvvlX/jd9WAk6tUZWGlwpsXQVoIHubor5IqpBBIpRDV7BmarggvI0iFjgK5OJ47jyq8kN/oXbmTzvcfvOSSBFD16cYAAAAASUVORK5CYII=" alt="Cek saldo">
       </button>
     </div>
-    <div class="goncepay-amount" id="goncepaySaldoDisplay">Rp0</div>
+    <div class="goncepay-amount" id="goncepaySaldoDisplay">Rp 0</div>
     <div class="goncepay-sub" id="goncepaySubInfo">Pengguna • Klik cek saldo</div>
   </div>
   <div class="goncepay-actions">
@@ -3141,8 +3162,8 @@ main.wrap {
 // Panel Admin tanpa Supabase Authentication. Jangan gunakan service_role key.
 // Ambil Project URL dan anon/publishable key dari Supabase > Settings > API.
 // JANGAN gunakan service_role key di aplikasi frontend.
-const SUPABASE_URL="https://orxubffsiqynefrkifej.supabase.co";
-const SUPABASE_ANON_KEY="sb_publishable_DUdAHozUVXZNb6KLmi7QBA_2wP6I01Q";
+const SUPABASE_URL="https://kdzohnnitdajvmuoxsbr.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_28-lTLozR-vfgGTzG6PULw_1dqa0dxn";
 const BANNER_KEY="bariklana_banners_v2";
 let db=null,stores=[],products=[],orders=[],cart=[],categories=[],selectedCategory="",selectedStoreId="",homeMode="all",foodFlow=false,activeAdminTab="dashboard",adminProductStoreFilter="all";
 let banners=[];
@@ -5717,8 +5738,8 @@ function syncGoncepayBar(){
   const eyeBtn = document.getElementById("goncepayToggleEyeBtn");
   if(amountEl){
     amountEl.textContent = _goncepayHidden
-      ? "Rp••••••"
-      : (typeof money === "function" ? money(rawVal).replace(/\s+/g, "") : "Rp" + rawVal.toLocaleString("id-ID"));
+      ? "Rp ••••••"
+      : (typeof money === "function" ? money(rawVal).replace(/^Rp\s*/i, "Rp ") : "Rp " + rawVal.toLocaleString("id-ID"));
   }
   if(subEl){
     subEl.textContent = `${uid} • Klik cek saldo`;
