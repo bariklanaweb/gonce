@@ -2986,6 +2986,53 @@ main.wrap {
 }
 </style>
 
+
+<style id="gonce-auth-pro-style">
+.gonce-auth-nav-btn {
+  background: #FFFFFF !important;
+  color: #00880D !important;
+  border: 1px solid rgba(255,255,255,0.6) !important;
+  border-radius: 999px !important;
+  padding: 7px 12px !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.gonce-auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: #F1F5F9;
+  padding: 4px;
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+.gonce-auth-tab {
+  border: none !important;
+  background: transparent !important;
+  color: #475569 !important;
+  font-weight: 700 !important;
+  padding: 8px 10px !important;
+  border-radius: 9px !important;
+  box-shadow: none !important;
+}
+.gonce-auth-tab.active {
+  background: #FFFFFF !important;
+  color: #00880D !important;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08) !important;
+}
+.gonce-auth-card {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+</style>
+
 </head>
 <body>
 <header class="top"><div class="wrap topin"><div class="brand" onclick="goHome()"><span class="brandmark" id="gonceBrandMark" aria-label="Logo GONCE"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 10.5 16 5l11 5.5v13L16 29 5 23.5v-13Z" stroke="white" stroke-width="2" stroke-linejoin="round"/><path d="M5.5 11 16 16.5 26.5 11M16 16.5V28" stroke="white" stroke-width="2" stroke-linejoin="round"/><path d="m11 8 11 5.5" stroke="#B7E4C7" stroke-width="2.5" stroke-linecap="round"/></svg></span><span>Gonce<span style="color:#f4a62a">.</span></span></div><div class="search"><span>⌕</span><input id="search" placeholder="Cari produk atau toko..." oninput="render()"></div><div class="nav"><button class="secondary" onclick="openCart()">Keranjang <span id="cartCount">0</span></button><button type="button" class="qris-nav-btn" onclick="showQris()" aria-label="Lihat QRIS">▦ QRIS</button></div></div></header>
@@ -3172,8 +3219,8 @@ main.wrap {
 // Panel Admin tanpa Supabase Authentication. Jangan gunakan service_role key.
 // Ambil Project URL dan anon/publishable key dari Supabase > Settings > API.
 // JANGAN gunakan service_role key di aplikasi frontend.
-const SUPABASE_URL="https://orxubffsiqynefrkifej.supabase.co";
-const SUPABASE_ANON_KEY="sb_publishable_DUdAHozUVXZNb6KLmi7QBA_2wP6I01Q";
+const SUPABASE_URL="https://kdzohnnitdajvmuoxsbr.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_28-lTLozR-vfgGTzG6PULw_1dqa0dxn";
 const BANNER_KEY="bariklana_banners_v2";
 let db=null,stores=[],products=[],orders=[],cart=[],categories=[],selectedCategory="",selectedStoreId="",homeMode="all",foodFlow=false,activeAdminTab="dashboard",adminProductStoreFilter="all";
 let banners=[];
@@ -3205,7 +3252,13 @@ function setSupabaseClient(){
   db=null;
   throw new Error("Library Supabase gagal dimuat. Periksa koneksi internet atau pemblokir CDN, lalu muat ulang halaman.");
  }
- db=window.supabase.createClient(c.url,c.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
+ db=window.supabase.createClient(c.url,c.key,{
+  auth:{
+   persistSession:true,
+   autoRefreshToken:true,
+   detectSessionInUrl:true
+  }
+ });
  return true;
 }
 function showConnectionNotice(message,ok=false){
@@ -7340,6 +7393,221 @@ async function openGonfoodFresh(){
     loadData = async function(){
       const res = await _origLoadData32.apply(this, arguments);
       await loadRecommendedIdsFromSupabase();
+      return res;
+    };
+  }
+})();
+</script>
+
+
+<script id="gonce-supabase-auth-module">
+(function(){
+  let currentAuthUser = null;
+  let currentUserProfile = null;
+  let authMode = "login";
+
+  function getDisplayUserLabel(){
+    if(currentUserProfile && currentUserProfile.full_name) return currentUserProfile.full_name;
+    if(currentAuthUser && currentAuthUser.user_metadata && currentAuthUser.user_metadata.full_name){
+      return currentAuthUser.user_metadata.full_name;
+    }
+    if(currentAuthUser && currentAuthUser.email){
+      return currentAuthUser.email;
+    }
+    return localStorage.getItem("gonce_active_user") || "Pengguna";
+  }
+
+  function syncAuthStateToUi(){
+    const label = getDisplayUserLabel();
+    const navBtn = document.getElementById("gonceAuthNavBtn");
+    if(navBtn){
+      navBtn.innerHTML = currentAuthUser
+        ? `👤 ${esc(label.slice(0, 14))}`
+        : "🔐 Masuk";
+    }
+    if(currentAuthUser){
+      try{ localStorage.setItem("gonce_active_user", label); }catch(e){}
+      const subEl = document.getElementById("goncepaySubInfo");
+      if(subEl) subEl.textContent = `${label} • Terverifikasi`;
+    }
+    if(typeof syncGoncepayBar === "function"){
+      syncGoncepayBar();
+    }
+  }
+
+  async function refreshSupabaseAuthSession(){
+    if(typeof db === "undefined" || !db || !db.auth) return null;
+    try{
+      const { data } = await db.auth.getSession();
+      currentAuthUser = data?.session?.user || null;
+      if(currentAuthUser){
+        const prof = await db
+          .from("user_profiles")
+          .select("id,email,full_name,phone,role")
+          .eq("id", currentAuthUser.id)
+          .maybeSingle();
+        currentUserProfile = (!prof.error && prof.data) ? prof.data : null;
+      } else {
+        currentUserProfile = null;
+      }
+      syncAuthStateToUi();
+      return currentAuthUser;
+    }catch(e){
+      console.warn("Auth session check:", e);
+      return null;
+    }
+  }
+
+  function injectAuthNavButton(){
+    const nav = document.querySelector("header .nav");
+    if(!nav || document.getElementById("gonceAuthNavBtn")) return;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "gonceAuthNavBtn";
+    btn.className = "gonce-auth-nav-btn";
+    btn.setAttribute("onclick", "openAuthModal()");
+    btn.textContent = "🔐 Masuk";
+    nav.appendChild(btn);
+    syncAuthStateToUi();
+  }
+
+  function openAuthModal(defaultTab, noticeText){
+    if(defaultTab === "register" || defaultTab === "login") authMode = defaultTab;
+    const noticeHtml = noticeText
+      ? `<div class="notice" style="margin-bottom:12px;border-color:#F59E0B;background:#FFFBEB;color:#92400E">${esc(noticeText)}</div>`
+      : "";
+
+    if(currentAuthUser){
+      const isAdmin = currentUserProfile?.role === "admin";
+      showModal(`
+        <h2>Akun GONCE</h2>
+        ${noticeHtml}
+        <div class="gonce-auth-card">
+          <div style="font-size:15px;font-weight:800;color:#111827">${esc(getDisplayUserLabel())}</div>
+          <div style="font-size:12.5px;color:#475569;margin-top:3px">${esc(currentAuthUser.email || "")}</div>
+          ${currentUserProfile?.phone ? `<div style="font-size:12px;color:#64748B;margin-top:2px">WhatsApp: ${esc(currentUserProfile.phone)}</div>` : ""}
+          <div style="margin-top:8px;display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;background:${isAdmin ? "#DCFCE7" : "#E0F2FE"};color:${isAdmin ? "#166534" : "#075985"}">
+            Role: ${isAdmin ? "ADMIN GONCE" : "PENGGUNA"}
+          </div>
+        </div>
+        <div class="row" style="gap:8px;flex-wrap:wrap">
+          ${isAdmin ? `<button type="button" onclick="closeModal(); showAdmin();">Buka Panel Admin</button>` : ""}
+          <button type="button" class="secondary" onclick="closeModal(); openSaldoModal();">Cek Saldo GoncePay</button>
+          <button type="button" class="danger" onclick="logoutSupabaseAuth()">Keluar (Logout)</button>
+        </div>
+      `);
+      return;
+    }
+
+    showModal(`
+      <h2>${authMode === "login" ? "Masuk ke GONCE" : "Daftar Akun GONCE"}</h2>
+      ${noticeHtml}
+      <div class="gonce-auth-tabs">
+        <button type="button" class="gonce-auth-tab ${authMode === "login" ? "active" : ""}" onclick="openAuthModal('login')">Masuk</button>
+        <button type="button" class="gonce-auth-tab ${authMode === "register" ? "active" : ""}" onclick="openAuthModal('register')">Daftar Baru</button>
+      </div>
+      ${authMode === "register" ? `
+        <div class="field"><label>Nama Lengkap</label><input id="authFullName" type="text" placeholder="Contoh: Budi Santoso"></div>
+        <div class="field"><label>Nomor WhatsApp</label><input id="authPhone" type="tel" placeholder="08xxxxxxxxxx"></div>
+      ` : ""}
+      <div class="field"><label>Email</label><input id="authEmail" type="email" autocomplete="email" placeholder="nama@email.com"></div>
+      <div class="field"><label>Kata Sandi (Password)</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="Minimal 6 karakter"></div>
+      <div class="row">
+        <button type="button" onclick="${authMode === "login" ? "submitSupabaseLogin()" : "submitSupabaseRegister()"}">
+          ${authMode === "login" ? "Masuk Sekarang" : "Daftar Akun"}
+        </button>
+      </div>
+    `);
+  }
+
+  async function submitSupabaseLogin(){
+    if(typeof db === "undefined" || !db || !db.auth) return alert("Supabase belum terhubung.");
+    const email = String(document.getElementById("authEmail")?.value || "").trim();
+    const password = String(document.getElementById("authPassword")?.value || "");
+    if(!email || !password) return alert("Masukkan email dan kata sandi.");
+    try{
+      const { data, error } = await db.auth.signInWithPassword({ email, password });
+      if(error) throw error;
+      currentAuthUser = data?.user || null;
+      await refreshSupabaseAuthSession();
+      closeModal();
+      alert("Berhasil masuk sebagai " + getDisplayUserLabel());
+    }catch(e){
+      alert("Gagal masuk: " + (e.message || String(e)));
+    }
+  }
+
+  async function submitSupabaseRegister(){
+    if(typeof db === "undefined" || !db || !db.auth) return alert("Supabase belum terhubung.");
+    const fullName = String(document.getElementById("authFullName")?.value || "").trim();
+    const phone = String(document.getElementById("authPhone")?.value || "").trim();
+    const email = String(document.getElementById("authEmail")?.value || "").trim();
+    const password = String(document.getElementById("authPassword")?.value || "");
+    if(!fullName || !email || password.length < 6){
+      return alert("Lengkapi Nama, Email, dan Kata Sandi minimal 6 karakter.");
+    }
+    try{
+      const { data, error } = await db.auth.signUp({
+        email,
+        password,
+        options: { data: { full_name: fullName, phone } }
+      });
+      if(error) throw error;
+      if(data?.user && data?.session){
+        currentAuthUser = data.user;
+        await refreshSupabaseAuthSession();
+        closeModal();
+        alert("Pendaftaran berhasil! Anda sudah masuk sebagai " + fullName);
+      } else {
+        openAuthModal("login", "Pendaftaran berhasil. Silakan cek email verifikasi (jika aktif) lalu masuk.");
+      }
+    }catch(e){
+      alert("Gagal mendaftar: " + (e.message || String(e)));
+    }
+  }
+
+  async function logoutSupabaseAuth(){
+    if(typeof db !== "undefined" && db && db.auth){
+      try{ await db.auth.signOut(); }catch(e){}
+    }
+    currentAuthUser = null;
+    currentUserProfile = null;
+    try{ localStorage.removeItem("gonce_active_user"); }catch(e){}
+    syncAuthStateToUi();
+    closeModal();
+    if(typeof goHome === "function") goHome();
+    alert("Anda telah keluar dari akun.");
+  }
+
+  const _origShowAdminAuth = window.showAdmin;
+  window.showAdmin = async function(){
+    await refreshSupabaseAuthSession();
+    if(!currentAuthUser){
+      openAuthModal("login", "Silakan masuk dengan akun Admin GONCE terlebih dahulu.");
+      return;
+    }
+    if(currentUserProfile?.role !== "admin"){
+      alert("Akses ditolak: Akun Anda (" + (currentAuthUser.email || "") + ") belum memiliki hak akses Admin. Ubah kolom role menjadi 'admin' di tabel user_profiles Supabase.");
+      return;
+    }
+    if(typeof _origShowAdminAuth === "function") return _origShowAdminAuth.apply(this, arguments);
+  };
+
+  window.openAuthModal = openAuthModal;
+  window.submitSupabaseLogin = submitSupabaseLogin;
+  window.submitSupabaseRegister = submitSupabaseRegister;
+  window.logoutSupabaseAuth = logoutSupabaseAuth;
+
+  document.addEventListener("DOMContentLoaded", function(){
+    injectAuthNavButton();
+    setTimeout(refreshSupabaseAuthSession, 400);
+  });
+
+  if(typeof loadData === "function"){
+    const _origLoadDataAuth = loadData;
+    loadData = async function(){
+      const res = await _origLoadDataAuth.apply(this, arguments);
+      await refreshSupabaseAuthSession();
       return res;
     };
   }
